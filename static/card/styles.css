@@ -78,7 +78,7 @@
 :root[data-card-theme="refined"] {
   --display: var(--grotesque);
   --card-width: 640px;
-  --portrait-size: clamp(8.5rem, 20vw, 9rem);
+  --portrait-size: clamp(9.5rem, 24vw, 10.5rem);
   --portrait-ratio: 1;
   --muted: #494c43;
   --social-icon: block;
@@ -169,7 +169,7 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
-a:focus-visible, select:focus-visible {
+a:focus-visible, select:focus-visible, .appearance-switch:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 4px;
 }
@@ -291,6 +291,62 @@ a:focus-visible, select:focus-visible {
 
 .profile-card .site-navigation {
   margin-top: 1.1rem;
+}
+
+[data-card-theme="refined"] .site-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+[data-card-theme="refined"] .profile-card .site-navigation {
+  justify-content: space-between;
+}
+
+[data-card-theme="refined"] .interior-header .site-navigation {
+  justify-content: flex-end;
+}
+
+.appearance-switch:not([hidden]) {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 500 0.8125rem var(--body);
+  cursor: pointer;
+}
+
+.appearance-switch:hover {
+  color: var(--link);
+}
+
+.appearance-track {
+  display: flex;
+  align-items: center;
+  width: 1.65rem;
+  height: 0.95rem;
+  padding: 2px;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+
+.appearance-track::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.appearance-switch[aria-checked="true"] .appearance-track {
+  justify-content: flex-end;
+  background: var(--accent);
+  color: var(--canvas);
 }
 
 .navigation-items {
