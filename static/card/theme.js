@@ -59,7 +59,9 @@
 
     function syncSwitch() {
       syncAppearance();
-      label.textContent = root.dataset.cardAppearance === "dark" ? "Light mode" : "Dark mode";
+      const dark = root.dataset.cardAppearance === "dark";
+      label.textContent = dark ? "Dark mode" : "Light mode";
+      control.setAttribute("aria-label", dark ? "Dark mode. Switch to light mode" : "Light mode. Switch to dark mode");
     }
 
     syncSwitch();
