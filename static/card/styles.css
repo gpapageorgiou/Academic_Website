@@ -78,7 +78,7 @@
 :root[data-card-theme="refined"] {
   --display: var(--grotesque);
   --card-width: 640px;
-  --portrait-size: clamp(9.5rem, 24vw, 10.5rem);
+  --portrait-size: clamp(10rem, 24vw, 11.25rem);
   --portrait-ratio: 1;
   --muted: #494c43;
   --social-icon: block;
@@ -343,7 +343,7 @@ a:focus-visible, select:focus-visible, .appearance-switch:focus-visible {
   content: "";
 }
 
-.appearance-switch[aria-checked="true"] .appearance-track {
+[data-card-appearance="dark"] .appearance-track {
   justify-content: flex-end;
   background: var(--accent);
   color: var(--canvas);

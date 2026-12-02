@@ -7,7 +7,8 @@
       <li><a href="{{ $route | relURL }}" data-card-link{{ if eq $nav .key }} aria-current="true"{{ end }}>{{ .label }}</a></li>
     {{ end }}
   </ul>
-  <button class="appearance-switch" type="button" role="switch" aria-checked="false" hidden>
-    Dark mode <span class="appearance-track" aria-hidden="true"></span>
+  <button class="appearance-switch" type="button" hidden>
+    <span class="appearance-label">Dark mode</span>
+    <span class="appearance-track" aria-hidden="true"></span>
   </button>
 </nav>

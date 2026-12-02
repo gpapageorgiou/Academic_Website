@@ -55,10 +55,11 @@
 
     const control = document.querySelector(".appearance-switch");
     if (!control) return;
+    const label = control.querySelector(".appearance-label");
 
     function syncSwitch() {
       syncAppearance();
-      control.setAttribute("aria-checked", String(root.dataset.cardAppearance === "dark"));
+      label.textContent = root.dataset.cardAppearance === "dark" ? "Light mode" : "Dark mode";
     }
 
     syncSwitch();
