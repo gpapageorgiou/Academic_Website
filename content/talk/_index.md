@@ -1,5 +1,6 @@
 +++
-title = "Recent & Upcoming Talks"
+title = "Talks"
+description = "Conference talks and scientific presentations."
 
 # View.
 #   1 = List

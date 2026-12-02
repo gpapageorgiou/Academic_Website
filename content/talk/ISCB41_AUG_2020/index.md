@@ -4,6 +4,9 @@ title = "An Alternative Characterization of Missing at Random in Shared Paramete
 # Talk start and end times.
 #   End time can optionally be hidden by prefixing the line with `#`.
 date = 2020-08-25T14:24:00
+presentation_date = "2020-08-25"
+presentation_year = 2020
+presentation_type = "Online presentation"
 #date_end = 2019-07-15T14:42:00
 all_day = true
 
@@ -17,8 +20,8 @@ authors = []
 location = "Krakow, Poland"
 
 # Name of event and optional event URL.
-event = "ISCB"
-event_url = "https://iscb2020.info/"
+event = "41st ISCB"
+event_url = "https://iscb.international/iscb-conference-2020/"
 
 # Abstract. What's your talk about?
 abstract = ""

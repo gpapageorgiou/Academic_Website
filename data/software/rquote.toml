@@ -1,0 +1,12 @@
+name = "rQuote"
+weight = 30
+description = "A lightweight R package for retrieving random quotations."
+contribution = "I developed and maintain the package repository."
+
+[[links]]
+  label = "Documentation"
+  url = "https://gpapageorgiou.github.io/rQuote/"
+
+[[links]]
+  label = "GitHub"
+  url = "https://github.com/gpapageorgiou/rQuote"

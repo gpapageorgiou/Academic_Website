@@ -17,7 +17,7 @@ authors = ["K. Veen", "G. Papageorgiou", "C. Zijderhand", "J. Brugts", "M. Mokhl
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *Annals of Physical and Rehabilitation Medicine*"
+publication = "The Journal of Heart and Lung Transplantation"
 publication_short = ""
 
 # Abstract.
@@ -64,6 +64,11 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+archive_only = true
+publication_year = 2020
+publication_kind = "Conference abstract"
+links = [{ name = "Subsequent journal article", url = "https://doi.org/10.1007/s11684-022-0967-5" }]
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"

@@ -1,9 +1,9 @@
 +++
-title = "The right time-dependent statistics: this is the moment"
-date = 2018-04-10T00:00:00
+title = "The right time-dependent statistics: This is the moment"
+date = 2018-12-01
 
 # Authors. Comma separated list, e.g. `["Bob Smith", "David Jones"]`.
-authors = ["Jamie L.R. Romeo", "Grigorios Papageorgiou", "Johanna J.M. Takkenberg", "Mostafa M. Mokhles"]
+authors = ["Jamie L.R. Romeo","Grigorios Papageorgiou","Johanna J.M. Takkenberg","M. Mostafa Mokhles"]
 
 # Publication type.
 # Legend:
@@ -17,7 +17,7 @@ authors = ["Jamie L.R. Romeo", "Grigorios Papageorgiou", "Johanna J.M. Takkenber
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *European Journal of Cardio-Thoracic Surgery*"
+publication = "European Journal of Cardio-thoracic Surgery"
 publication_short = "In *EJCTS*"
 
 # Abstract.
@@ -64,6 +64,12 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+publication_year = 2018
+volume = "54"
+issue = "6"
+pages = "1145"
+publication_date = "2018-12-01"
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"

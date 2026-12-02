@@ -1,0 +1,16 @@
+name = "JMbayes2"
+weight = 10
+description = "An R package for fitting Bayesian joint models for longitudinal and time-to-event data, including models with multiple longitudinal outcomes, competing risks and multi-state processes."
+contribution = "Co-developed with Dimitris Rizopoulos and Pedro Miranda-Afonso."
+
+[[links]]
+  label = "Documentation"
+  url = "https://drizopoulos.github.io/JMbayes2/"
+
+[[links]]
+  label = "GitHub"
+  url = "https://github.com/drizopoulos/JMbayes2"
+
+[[links]]
+  label = "CRAN"
+  url = "https://cran.r-project.org/package=JMbayes2"

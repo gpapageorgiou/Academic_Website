@@ -1,0 +1,2 @@
+{{- $profile := .Page.Site.GetPage "/author/home" -}}
+{{- partial "card/profile-text.html" (dict "profile" $profile "text" "{unit} ({abbreviation}) at {organization}") | replaceRE "\\{abbreviation\\}" $profile.Params.unit_abbreviation -}}

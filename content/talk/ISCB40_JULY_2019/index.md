@@ -4,6 +4,8 @@ title = "Feature selection of longitudinal biomarkers in multivariate joint mode
 # Talk start and end times.
 #   End time can optionally be hidden by prefixing the line with `#`.
 date = 2019-07-15T14:24:00
+presentation_date = "2019-07-15"
+presentation_year = 2019
 #date_end = 2019-07-15T14:42:00
 all_day = true
 
@@ -17,8 +19,8 @@ authors = []
 location = "Leuven, Belgium"
 
 # Name of event and optional event URL.
-event = "ISCB"
-event_url = "https://kuleuvencongres.be/iscb40"
+event = "40th ISCB"
+event_url = "https://iscb.international/iscb-annual-conference/"
 
 # Abstract. What's your talk about?
 abstract = ""

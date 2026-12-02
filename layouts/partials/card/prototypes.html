@@ -12,6 +12,17 @@
     <li><a href="{{ "refined/" | relURL }}?appearance=dark">Refined · Dark</a></li>
   </ul>
   {{ if .page.Site.IsServer }}
+    <h2>Production review</h2>
+    <ul class="plain-links item-links">
+      <li><a href="{{ "" | relURL }}">Homepage</a></li>
+      <li><a href="{{ "papers/" | relURL }}?filters=on">Paper filters</a></li>
+      <li><a href="{{ "software/" | relURL }}?softwareIntro=on">Software introduction</a></li>
+      <li><a href="{{ "about/" | relURL }}?interests=on">Research interests</a></li>
+      <li><a href="{{ "about/" | relURL }}?personal=on">Beyond science</a></li>
+      <li><a href="{{ "" | relURL }}?icons=larger">Larger icons</a></li>
+      <li><a href="{{ "" | relURL }}?cvIndicator=on">CV link indicator</a></li>
+    </ul>
+    <h2>Visual study</h2>
     <p><a href="{{ "study/" | relURL }}">Open the visual refinement study</a></p>
     <ul class="plain-links item-links">
       <li><a href="{{ "h1/" | relURL }}?comparison=current">Current card · Light</a></li>

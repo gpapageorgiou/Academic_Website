@@ -1,9 +1,9 @@
 +++
 title = "Stopping antibiotic therapy after 72 h in patients with febrile neutropenia following intensive chemotherapy for AML/MDS (safe study): A retrospective comparative cohort study"
-date = 2021-05-01T00:00:00
+date = 2021-05-01
 
 # Authors. Comma separated list, e.g. `["Bob Smith", "David Jones"]`.
-authors = ["A. Schauwvlieghe", "A. Dunbar", "E. Storme", "A. Vlak", "R. Aerts", "J. Maertens", "B. Sciot", "T. Van Der Wel", "G. Papageorgiou", "I. Moors", "J.J. Cornelissen", "B.J.A. Rijnders", "T. Mercier"]
+authors = ["A. Schauwvlieghe","A. Dunbar","E. Storme","A. Vlak","R. Aerts","J. Maertens","B. Sciot","T. Van Der Wel","G. Papageorgiou","I. Moors","J.J. Cornelissen","B.J.A. Rijnders","T. Mercier"]
 
 
 # Publication type.
@@ -18,7 +18,7 @@ authors = ["A. Schauwvlieghe", "A. Dunbar", "E. Storme", "A. Vlak", "R. Aerts", 
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *eClinicalMedicine*"
+publication = "EClinicalMedicine"
 publication_short = "In *eClinicalMedicine*"
 
 # Abstract.
@@ -65,6 +65,10 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+publication_year = 2021
+volume = "35"
+pages = "100855"
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"

@@ -4,6 +4,10 @@ title = "Extended Joint Models for Longitudinal and Time-to-Event Data"
 # Talk start and end times.
 #   End time can optionally be hidden by prefixing the line with `#`.
 date = 2021-12-14T14:24:00
+archive_only = true
+presentation_date = "2021-12-14"
+presentation_year = 2021
+presentation_type = "PhD defence"
 #date_end = 2021-12-14T14:42:00
 all_day = true
 

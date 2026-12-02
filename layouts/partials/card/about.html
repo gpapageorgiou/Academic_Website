@@ -1,6 +1,22 @@
 <main id="main" class="reading-frame prose" tabindex="-1">
+  {{ $profile := .page.Site.GetPage "/author/home" }}
   <h1>{{ .page.Title }}</h1>
-  {{ .page.Content }}
-  <h2 id="talks">Talks</h2>
-  {{ partial "card/talk-list.html" .page }}
+  {{ $profile.Content }}
+  <h2>Education</h2>
+  <ul class="education">
+    {{ range sort $profile.Params.education.courses "year" "desc" }}
+      <li><time datetime="{{ .year }}">{{ .year }}</time><div><strong>{{ .course }}</strong><span>{{ .institution }}</span></div></li>
+    {{ end }}
+  </ul>
+  {{ if .page.Site.IsServer }}
+    <section data-preview-option="interests" hidden>
+      <h2>Research interests</h2>
+      <ul>{{ range $profile.Params.research_interests }}<li>{{ . }}</li>{{ end }}</ul>
+    </section>
+    <section data-preview-option="personal" hidden>
+      <h2>Beyond science</h2>
+      {{ with $profile.Params.personal_intro }}<p>{{ . }}</p>{{ end }}
+      {{ with $profile.Params.photography_url }}<p><a href="{{ . }}">Photography portfolio</a></p>{{ end }}
+    </section>
+  {{ end }}
 </main>

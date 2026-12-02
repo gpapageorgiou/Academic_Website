@@ -1,16 +1,56 @@
+{{- $profile := .page.Site.GetPage "/author/home" -}}
+{{- $theme := .theme | default "review" -}}
+{{- $finished := in (slice "final" "review") $theme -}}
+{{- $title := $profile.Params.name -}}
+{{- if ne .view "home" }}{{ $title = printf "%s — %s" .page.Title $title }}{{ end -}}
+{{- $description := .page.Description | default (partial "card/profile-text.html" (dict "profile" $profile "text" $profile.Params.profile_description)) -}}
+{{- if eq .view "paper" -}}
+  {{- $description = .page.Params.summary | default (printf "%s. %s." .page.Title (.page.Params.publication | markdownify | plainify | replaceRE "^In " "")) -}}
+{{- end -}}
 <!doctype html>
-<html lang="en" data-card-theme="{{ if eq .theme "final" }}refined{{ else }}{{ .theme | default "h1" }}{{ end }}"{{ if eq .theme "final" }} data-card-finish{{ end }}{{ if eq .view "home" }} data-profile-home{{ end }}>
+<html lang="en" data-card-theme="{{ if $finished }}refined{{ else }}{{ $theme }}{{ end }}"{{ if $finished }} data-card-finish{{ end }}{{ if eq $theme "review" }} data-card-review{{ end }}{{ if eq .view "home" }} data-profile-home{{ end }}{{ if .page.Site.IsServer }} data-card-development{{ end }}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ .page.Description | default "Grigorios Papageorgiou, biostatistician and Statistics Leader." }}">
-  <title>{{ if ne .view "home" }}{{ .page.Title }} | {{ end }}Grigorios Papageorgiou</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <meta name="description" content="{{ $description }}">
+  <title>{{ $title }}</title>
+  <link rel="icon" href="{{ "card/favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="canonical" href="{{ .page.Permalink }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .page.Permalink }}">
+  <meta property="og:type" content="{{ if eq .view "paper" }}article{{ else }}website{{ end }}">
+  {{ if ne .view "paper" }}
+    {{ with ($profile.Resources.ByType "image").GetMatch $profile.Params.portrait }}
+      {{ $portrait := .Fill "384x384 Center" }}
+      <meta property="og:image" content="{{ $portrait.Permalink }}">
+      <meta property="og:image:alt" content="{{ $profile.Params.name }}">
+      <meta property="og:image:width" content="384">
+      <meta property="og:image:height" content="384">
+    {{ end }}
+  {{ else }}
+    <meta name="citation_title" content="{{ .page.Title }}">
+    {{ range .page.Params.authors }}<meta name="citation_author" content="{{ . }}">{{ end }}
+    {{ with .page.Params.publication }}<meta name="citation_journal_title" content="{{ . | markdownify | plainify | replaceRE "^In " "" }}">{{ end }}
+    {{ with .page.Params.publication_date }}<meta name="citation_publication_date" content="{{ . }}">{{ else }}{{ with .page.Params.publication_year }}<meta name="citation_publication_date" content="{{ . }}">{{ end }}{{ end }}
+    {{ with .page.Params.doi }}<meta name="citation_doi" content="{{ . }}">{{ end }}
+    {{ with .page.Params.volume }}<meta name="citation_volume" content="{{ . }}">{{ end }}
+    {{ with .page.Params.issue }}<meta name="citation_issue" content="{{ . }}">{{ end }}
+    {{ with .page.Resources.GetMatch (printf "%s.pdf" .page.File.ContentBaseName) }}<meta name="citation_pdf_url" content="{{ .Permalink }}">{{ else }}{{ with .page.Params.url_pdf }}<meta name="citation_pdf_url" content="{{ . | absURL }}">{{ end }}{{ end }}
+  {{ end }}
+  {{ if or .page.Site.IsServer (ne $theme "review") }}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  {{ end }}
+  {{ if eq $theme "review" }}<link rel="preload" href="{{ "card/fonts/geist-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>{{ end }}
   <link rel="stylesheet" href="{{ "card/styles.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "card/review.css" | relURL }}">
   <script src="{{ "card/theme.js" | relURL }}"></script>
-  {{ if .page.Site.IsServer }}<script src="{{ "card/preview-settings.js" | relURL }}"></script>{{ end }}
+  {{ if .page.Site.IsServer }}
+    <script src="{{ "card/preview-settings.js" | relURL }}"></script>
+    <script defer src="{{ "card/review-preview.js" | relURL }}"></script>
+  {{ end }}
   {{ if and .page.Site.IsServer (eq .theme "final") }}
     <link rel="stylesheet" href="{{ "card/study-preview.css" | relURL }}">
     <script src="{{ "card/study-preview.js" | relURL }}"></script>
@@ -20,8 +60,8 @@
   {{ if ne .view "home" }}
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="interior-header site-frame">
-      <a class="wordmark" href="{{ "" | relURL }}" data-card-home aria-label="Grigorios Papageorgiou home">
-        <span class="wordmark-full">Grigorios Papageorgiou</span><span class="wordmark-short" aria-hidden="true">GP</span>
+      <a class="wordmark" href="{{ "" | relURL }}" data-card-home aria-label="{{ $profile.Params.name }} home">
+        <span class="wordmark-full">{{ $profile.Params.name }}</span><span class="wordmark-short" aria-hidden="true">GP</span>
       </a>
       {{ partial "card/navigation.html" . }}
     </header>

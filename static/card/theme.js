@@ -3,12 +3,15 @@
   const variants = ["h1", "h2", "h3", "h4", "refined", "final"];
   const parameters = new URLSearchParams(location.search);
   const requested = parameters.get("style");
-  const initialTheme = root.hasAttribute("data-card-finish") ? "final" : root.dataset.cardTheme;
-  const theme = !root.hasAttribute("data-profile-home") && variants.includes(requested)
+  const initialTheme = root.hasAttribute("data-card-review") ? "review"
+    : root.hasAttribute("data-card-finish") ? "final" : root.dataset.cardTheme;
+  const theme = root.hasAttribute("data-card-development") && !root.hasAttribute("data-profile-home") && variants.includes(requested)
     ? requested : initialTheme;
-  const finishing = theme === "final";
+  const review = theme === "review";
+  const finishing = review || theme === "final";
   root.dataset.cardTheme = finishing ? "refined" : theme;
   root.toggleAttribute("data-card-finish", finishing);
+  root.toggleAttribute("data-card-review", review);
 
   if (theme === "h1") return;
 
@@ -36,12 +39,12 @@
   document.addEventListener("DOMContentLoaded", () => {
     const navigationLinks = document.querySelectorAll("a[data-card-link]");
     const home = document.querySelector("a[data-card-home]");
-    const homeUrl = home ? new URL(theme + "/", home.href).href : null;
+    const homeUrl = home ? new URL(review ? "./" : theme + "/", home.href).href : null;
 
     function syncNavigation() {
       for (const link of navigationLinks) {
         const url = new URL(link.href);
-        url.searchParams.set("style", theme);
+        if (!review) url.searchParams.set("style", theme);
         if (appearance) url.searchParams.set("appearance", appearance);
         link.href = url.href;
       }

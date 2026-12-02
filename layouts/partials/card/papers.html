@@ -1,24 +1,23 @@
 <main id="main" class="reading-frame listing" tabindex="-1">
-  <header class="page-heading">
-    <h1>Papers</h1>
-  </header>
+  <header class="page-heading"><h1>Papers</h1></header>
+  {{ if .page.Site.IsServer }}
+    <div class="publication-filters" data-preview-option="filters" hidden>
+      <div class="plain-links" role="group" aria-label="Filter papers">
+        <button type="button" data-filter="all" aria-pressed="true">All papers</button>
+        <button type="button" data-filter="selected" aria-pressed="false">Selected</button>
+        <button type="button" data-filter="methodology" aria-pressed="false">Methodology</button>
+        <button type="button" data-filter="clinical" aria-pressed="false">Clinical research</button>
+      </div>
+      <p role="status"></p>
+    </div>
+  {{ end }}
   <div class="papers">
-    {{ range (where .page.Site.RegularPages "Section" "publication").ByDate.Reverse }}
-      {{ $paper := . }}
-      {{ $description := .Params.summary }}
-      {{ if not $description }}
-        {{ with .Params.abstract }}
-          {{ $opening := replaceRE "(?i)^\\s*<b>[^<]+</b>\\s*<br\\s*/?>\\s*" "" . }}
-          {{ $description = $opening | replaceRE "(?is)\\s*<br\\s*/?>\\s*<b>.*$" "" | plainify | truncate 235 }}
-        {{ end }}
-      {{ end }}
-      <article class="paper-entry">
-        <div class="entry-copy">
-          <h2><a href="{{ .RelPermalink }}" data-card-link>{{ .Title }}</a></h2>
-          {{ with $description }}<p class="paper-description">{{ . }}</p>{{ end }}
-          {{ partial "card/paper-metadata.html" (dict "paper" $paper "showYear" true) }}
-          {{ partial "card/paper-links.html" . }}
-        </div>
+    {{ range (where (where .page.Site.RegularPages "Section" "publication") ".Params.archive_only" "ne" true).ByDate.Reverse }}
+      <article class="paper-entry"{{ if .Site.IsServer }} data-category="{{ .Params.research_category | default "" }}" data-selected="{{ .Params.featured | default false }}"{{ end }}>
+        <h2><a href="{{ .RelPermalink }}" data-card-link>{{ .Title }}</a></h2>
+        {{ partial "card/paper-metadata.html" (dict "paper" . "showYear" true) }}
+        {{ with .Params.summary }}<p class="paper-description">{{ . }}</p>{{ end }}
+        {{ partial "card/paper-links.html" . }}
       </article>
     {{ end }}
   </div>

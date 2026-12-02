@@ -1,9 +1,9 @@
 +++
-title = "Downsized cryopreserved and standard-sized allografts for right ventricular outflow tract reconstruction in children: long-term single-institutional experience"
-date = 2018-03-10T00:00:00
+title = "Downsized cryopreserved and standard-sized allografts for right ventricular outflow tract reconstruction in children: Long-Term single-institutional experience"
+date = 2018-08-01
 
 # Authors. Comma separated list, e.g. `["Bob Smith", "David Jones"]`.
-authors = ["Jamie L R Romeo", "Grigorios Papageorgiou", "Pieter C van de Woestijne", "Johanna J M Takkenberg", "Lauren E H Westenberg", "Ingrid van Beynum", "Ad J J C Bogers", "Mostafa M Mokhles"]
+authors = ["Jamie L.R. Romeo","Grigorios Papageorgiou","Pieter C. Van De Woestijne","Johanna J.M. Takkenberg","Lauren E.H. Westenberg","Ingrid Van Beynum","Ad J.J.C. Bogers","Mostafa M Mokhles"]
 
 # Publication type.
 # Legend:
@@ -17,7 +17,7 @@ authors = ["Jamie L R Romeo", "Grigorios Papageorgiou", "Pieter C van de Woestij
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *Interactive CardioVascular and Thoracic Surgery*"
+publication = "Interactive Cardiovascular and Thoracic Surgery"
 publication_short = "In *ICVTS*"
 
 # Abstract.
@@ -64,6 +64,13 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+publication_year = 2018
+volume = "27"
+issue = "2"
+pages = "257–263"
+publication_date = "2018-08-01"
+research_category = "clinical"
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"

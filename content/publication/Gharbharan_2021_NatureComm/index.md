@@ -1,9 +1,9 @@
 +++
 title = "Effects of potent neutralizing antibodies from convalescent plasma in patients hospitalized for severe SARS-CoV-2 infection"
-date = 2021-05-27T00:00:00
+date = 2021-05-27
 
 # Authors. Comma separated list, e.g. `["Bob Smith", "David Jones"]`.
-authors = ["Arvind Gharbharan", "Carlijn C. E. Jordans", "Corine GeurtsvanKessel", "Jan G. den Hollander", "Faiz Karim", "Femke P. N. Mollema", "Janneke E. Stalenhoef – Schukken", "Anthonius Dofferhoff", "Inge Ludwig", "Adrianus Koster", "Robert-Jan Hassing", "Jeannet C. Bos", "Geert R. van Pottelberge", "Imro N. Vlasveld", "Heidi S. M. Ammerlaan", "Elena M. van Leeuwen – Segarceanu", "Jelle Miedema", "Menno van der Eerden", "Thijs J. Schrama", "Grigorios Papageorgiou", "Peter te Boekhorst", "Francis H. Swaneveld", "Yvonne M. Mueller", "Marco W. J. Schreurs", "Jeroen J. A. van Kampen", "Barry Rockx", "Nisreen M. A. Okba", "Peter D. Katsikis", "Marion P. G. Koopmans", "Bart L. Haagmans", "Casper Rokx", "Bart J. A. Rijnders"]
+authors = ["Arvind Gharbharan","Carlijn C. E. Jordans","Corine GeurtsvanKessel","Jan G. den Hollander","Faiz Karim","Femke P. N. Mollema","Janneke E. Stalenhoef – Schukken","Anthonius Dofferhoff","Inge Ludwig","Adrianus Koster","Robert-Jan Hassing","Jeannet C. Bos","Geert R. van Pottelberge","Imro N. Vlasveld","Heidi S. M. Ammerlaan","Elena M. van Leeuwen – Segarceanu","Jelle Miedema","Menno van der Eerden","Thijs J. Schrama","Grigorios Papageorgiou","Peter te Boekhorst","Francis H. Swaneveld","Yvonne M. Mueller","Marco W. J. Schreurs","Jeroen J. A. van Kampen","Barry Rockx","Nisreen M. A. Okba","Peter D. Katsikis","Marion P. G. Koopmans","Bart L. Haagmans","Casper Rokx","Bart J. A. Rijnders"]
 
 
 # Publication type.
@@ -18,7 +18,7 @@ authors = ["Arvind Gharbharan", "Carlijn C. E. Jordans", "Corine GeurtsvanKessel
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *Nature Communications*"
+publication = "Nature Communications"
 publication_short = "In *Nature Communications*"
 
 # Abstract.
@@ -65,6 +65,12 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+publication_year = 2021
+volume = "12"
+issue = "1"
+pages = "3189"
+publication_date = "2021-05-27"
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"
