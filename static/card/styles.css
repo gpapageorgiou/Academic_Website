@@ -343,10 +343,68 @@ a:focus-visible, select:focus-visible, .appearance-switch:focus-visible {
   content: "";
 }
 
+.appearance-icon {
+  display: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 [data-card-appearance="dark"] .appearance-track {
   justify-content: flex-end;
   background: var(--accent);
   color: var(--canvas);
+}
+
+:root[data-card-finish] {
+  --interactive-accent: #6c7557;
+  --interactive-text: #596343;
+  --nav-hover: #e1e3d7;
+  --interactive-border: #b5bca7;
+}
+
+:root[data-card-finish][data-card-appearance="dark"] {
+  --interactive-accent: #b2be98;
+  --interactive-text: var(--interactive-accent);
+  --nav-hover: #343c30;
+  --interactive-border: #68765a;
+}
+
+[data-card-finish] :is(a, .appearance-switch) {
+  transition: color 175ms ease, background-color 175ms ease, border-color 175ms ease;
+}
+
+[data-card-finish] a:hover {
+  color: var(--interactive-text);
+}
+
+:root[data-card-finish] .profile-card .navigation-items a:hover {
+  color: var(--interactive-text);
+  border-color: var(--interactive-border);
+}
+
+[data-card-finish] .professional-links a:hover,
+[data-card-finish] .appearance-switch:hover {
+  color: var(--interactive-accent);
+}
+
+[data-card-finish] .appearance-switch {
+  min-width: 32px;
+  justify-content: center;
+  margin-inline-start: auto;
+  padding: 0;
+}
+
+[data-card-finish] .appearance-label,
+[data-card-finish] .appearance-track {
+  display: none;
+}
+
+[data-card-finish]:not([data-card-appearance="dark"]) .moon-icon,
+[data-card-finish][data-card-appearance="dark"] .sun-icon {
+  display: block;
 }
 
 .navigation-items {
@@ -615,6 +673,17 @@ a:focus-visible, select:focus-visible, .appearance-switch:focus-visible {
 }
 
 @media (max-width: 650px) {
+  [data-card-finish] .profile-card .site-navigation {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    column-gap: 0.6rem;
+  }
+
+  [data-card-finish] .profile-card .appearance-switch {
+    flex: none;
+    margin-bottom: 0.3125rem;
+  }
+
   .interior-header {
     min-height: 4.5rem;
   }
@@ -634,7 +703,7 @@ a:focus-visible, select:focus-visible, .appearance-switch:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a {
+  a, [data-card-finish] :is(a, .appearance-switch) {
     transition: none;
   }
 }

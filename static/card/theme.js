@@ -1,15 +1,18 @@
 (() => {
   const root = document.documentElement;
-  const variants = ["h1", "h2", "h3", "h4", "refined"];
+  const variants = ["h1", "h2", "h3", "h4", "refined", "final"];
   const parameters = new URLSearchParams(location.search);
   const requested = parameters.get("style");
+  const initialTheme = root.hasAttribute("data-card-finish") ? "final" : root.dataset.cardTheme;
   const theme = !root.hasAttribute("data-profile-home") && variants.includes(requested)
-    ? requested : root.dataset.cardTheme;
-  root.dataset.cardTheme = theme;
+    ? requested : initialTheme;
+  const finishing = theme === "final";
+  root.dataset.cardTheme = finishing ? "refined" : theme;
+  root.toggleAttribute("data-card-finish", finishing);
 
   if (theme === "h1") return;
 
-  const device = theme === "refined" ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const device = theme === "refined" || finishing ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const storageKey = "gp-card-appearance";
   const validAppearance = (value) => ["light", "dark"].includes(value) ? value : null;
   let appearance = null;
@@ -60,6 +63,12 @@
     function syncSwitch() {
       syncAppearance();
       const dark = root.dataset.cardAppearance === "dark";
+      if (finishing) {
+        const action = dark ? "Switch to light mode" : "Switch to dark mode";
+        control.title = action;
+        control.setAttribute("aria-label", action);
+        return;
+      }
       label.textContent = dark ? "Dark mode" : "Light mode";
       control.setAttribute("aria-label", dark ? "Dark mode. Switch to light mode" : "Light mode. Switch to dark mode");
     }

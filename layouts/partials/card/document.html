@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-card-theme="{{ .theme | default "h1" }}"{{ if eq .view "home" }} data-profile-home{{ end }}>
+<html lang="en" data-card-theme="{{ if eq .theme "final" }}refined{{ else }}{{ .theme | default "h1" }}{{ end }}"{{ if eq .theme "final" }} data-card-finish{{ end }}{{ if eq .view "home" }} data-profile-home{{ end }}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

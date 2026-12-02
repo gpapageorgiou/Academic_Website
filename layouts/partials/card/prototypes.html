@@ -2,6 +2,11 @@
   <h1>{{ .page.Title }}</h1>
   <h2>Prototype H</h2>
   <ul class="plain-links">
+    <li><a href="{{ "final/" | relURL }}">Final refinement · Automatic</a></li>
+    <li><a href="{{ "final/" | relURL }}?appearance=light">Final refinement · Light</a></li>
+    <li><a href="{{ "final/" | relURL }}?appearance=dark">Final refinement · Dark</a></li>
+  </ul>
+  <ul class="plain-links item-links">
     <li><a href="{{ "refined/" | relURL }}">Refined · Automatic</a></li>
     <li><a href="{{ "refined/" | relURL }}?appearance=light">Refined · Light</a></li>
     <li><a href="{{ "refined/" | relURL }}?appearance=dark">Refined · Dark</a></li>
