@@ -1,0 +1,37 @@
+{{ if .Site.IsServer }}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual refinement study</title>
+  <link rel="stylesheet" href="{{ "card/study-panel.css" | relURL }}">
+  <script defer src="{{ "card/study-panel.js" | relURL }}"></script>
+</head>
+<body>
+  <main>
+    <div class="study-panel">
+      <h1>Visual refinement study</h1>
+      <p>Switch between the approved card and the study in the same viewport. The preview uses its actual dimensions.</p>
+      <form class="study-controls">
+        <label>Compare <select name="version"><option value="study">Study</option><option value="approved">Approved card</option></select></label>
+        <label>Viewport <select name="viewport"><option value="fit">Fit panel</option><option value="1280x800">1280 × 800</option><option value="1440x900">1440 × 900</option><option value="390x844">390 × 844</option></select></label>
+        <label>Typeface <select name="font"><option value="geist">Geist</option><option value="manrope">Manrope</option><option value="inter-tight">Inter Tight</option><option value="newsreader">Newsreader / Inter</option></select></label>
+        <label>Name size <select name="size"><option>38</option><option>40</option><option selected>42</option><option>44</option></select></label>
+        <label>Name weight <select name="weight"><option>500</option><option>550</option><option>600</option></select></label>
+        <label>Body size <select name="body"><option>16</option><option selected>17</option><option>18</option></select></label>
+        <label>Designation <select name="designation"><option value="neutral">Neutral</option><option value="olive">Olive</option></select></label>
+        <label>Introduction <select name="intro"><option value="a">A · Methods and simulation</option><option value="b">B · Clinical outcomes</option></select></label>
+        <label>Icon size <select name="icons"><option>18</option><option selected>20</option><option>22</option></select></label>
+        <label>Buttons <select name="buttons"><option value="existing">Existing</option><option value="soft">Soft border</option><option value="borderless">Borderless</option></select></label>
+        <label>Color tokens <select name="colors"><option value="existing">Existing</option><option value="refined">Proposed</option></select></label>
+        <label>Appearance <select name="appearance"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      </form>
+    </div>
+    <div class="study-stage">
+      <iframe title="Homepage comparison" data-preview="{{ "final/" | relURL }}"></iframe>
+    </div>
+  </main>
+</body>
+</html>
+{{ end }}

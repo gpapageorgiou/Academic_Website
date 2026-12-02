@@ -11,6 +11,10 @@
   <link rel="stylesheet" href="{{ "card/styles.css" | relURL }}">
   <script src="{{ "card/theme.js" | relURL }}"></script>
   {{ if .page.Site.IsServer }}<script src="{{ "card/preview-settings.js" | relURL }}"></script>{{ end }}
+  {{ if and .page.Site.IsServer (eq .theme "final") }}
+    <link rel="stylesheet" href="{{ "card/study-preview.css" | relURL }}">
+    <script src="{{ "card/study-preview.js" | relURL }}"></script>
+  {{ end }}
 </head>
 <body class="{{ if eq .view "home" }}profile-body{{ else }}interior-body{{ end }}">
   {{ if ne .view "home" }}
