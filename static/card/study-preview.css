@@ -5,6 +5,8 @@
   --name-weight: var(--study-name-weight);
   --name-spacing: -0.03em;
   --study-olive: #626d50;
+  --study-body-color: var(--muted);
+  --study-strong-text: #383d33;
   --study-soft-border: #dedbd0;
   --study-icon-hit-width: max(42px, calc(var(--study-icon-size) + 20px));
 }
@@ -15,6 +17,7 @@
 
 :root[data-card-study][data-card-appearance="dark"] {
   --study-olive: #b2be98;
+  --study-strong-text: #dce0d8;
   --study-soft-border: #384139;
 }
 
@@ -36,7 +39,8 @@
 [data-card-study] .identity h1 { line-height: 1.15; }
 
 [data-card-study] .designation {
-  font-size: 0.9375rem;
+  font-family: var(--study-designation-font);
+  font-size: var(--study-designation-size);
   font-weight: 500;
 }
 
@@ -49,10 +53,14 @@
 }
 
 [data-card-study] .introduction > p {
+  color: var(--study-body-color);
   font-size: var(--study-body-size);
   font-weight: 400;
   line-height: 1.6;
 }
+
+:root[data-card-study][data-body-color="strong"] { --study-body-color: var(--study-strong-text); }
+:root[data-card-study][data-body-color="ink"] { --study-body-color: var(--ink); }
 
 [data-card-study] .professional-links {
   flex-wrap: nowrap;

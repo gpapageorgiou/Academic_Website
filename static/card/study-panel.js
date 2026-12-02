@@ -17,7 +17,7 @@
     url.searchParams.set("appearance", settings.get("appearance"));
     if (settings.get("version") === "study") {
       url.searchParams.set("study", "on");
-      for (const key of ["font", "size", "weight", "body", "designation", "intro", "icons", "buttons", "colors"]) {
+      for (const key of ["font", "size", "weight", "body", "bodyColor", "designation", "designationSize", "designationFont", "intro", "icons", "buttons", "colors"]) {
         url.searchParams.set(key, settings.get(key));
       }
     }
