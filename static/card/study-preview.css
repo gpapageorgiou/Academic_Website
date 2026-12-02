@@ -6,6 +6,7 @@
   --name-spacing: -0.03em;
   --study-olive: #626d50;
   --study-soft-border: #dedbd0;
+  --study-icon-hit-width: max(42px, calc(var(--study-icon-size) + 20px));
 }
 
 :root[data-card-study][data-font="manrope"] { --name-spacing: -0.025em; }
@@ -35,7 +36,7 @@
 [data-card-study] .identity h1 { line-height: 1.15; }
 
 [data-card-study] .designation {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
 }
 
@@ -57,11 +58,11 @@
   flex-wrap: nowrap;
   gap: 0;
   margin-top: 1.375rem;
-  margin-inline-start: calc((var(--study-icon-size) - 42px) / 2);
+  margin-inline-start: calc((var(--study-icon-size) - var(--study-icon-hit-width)) / 2);
 }
 
 [data-card-study] .professional-links a {
-  width: 42px;
+  width: var(--study-icon-hit-width);
   min-height: 42px;
 }
 

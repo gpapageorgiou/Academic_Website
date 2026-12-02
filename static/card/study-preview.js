@@ -5,14 +5,14 @@
   const root = document.documentElement;
   const settings = {
     font: ["geist", "manrope", "inter-tight", "newsreader"],
-    size: ["42", "38", "40", "44"],
+    size: ["46", "38", "40", "42", "44"],
     weight: ["500", "550", "600"],
-    body: ["17", "16", "18"],
-    designation: ["neutral", "olive"],
-    intro: ["a", "b"],
-    icons: ["20", "18", "22"],
-    buttons: ["existing", "soft", "borderless"],
-    colors: ["existing", "refined"],
+    body: ["18", "16", "17"],
+    designation: ["olive", "neutral"],
+    intro: ["b", "a"],
+    icons: ["22", "18", "20", "24"],
+    buttons: ["soft", "existing", "borderless"],
+    colors: ["refined", "existing"],
   };
   const names = { geist: "Geist", manrope: "Manrope", "inter-tight": "Inter Tight", newsreader: "Newsreader" };
   const copy = {
