@@ -1,6 +1,17 @@
 <main id="main" class="reading-frame prose prototype-gallery" tabindex="-1">
   <h1>{{ .page.Title }}</h1>
   <h2>Prototype H</h2>
+  <ul class="plain-links">
+    <li><a href="{{ "refined/" | relURL }}">Refined · Automatic</a></li>
+    <li><a href="{{ "refined/" | relURL }}?appearance=light">Refined · Light</a></li>
+    <li><a href="{{ "refined/" | relURL }}?appearance=dark">Refined · Dark</a></li>
+  </ul>
+  {{ if .page.Site.IsServer }}
+    <ul class="plain-links item-links">
+      <li><a href="{{ "h1/" | relURL }}?comparison=current">Current card · Light</a></li>
+      <li><a href="{{ "h4/" | relURL }}?comparison=current">Current card · Dark</a></li>
+    </ul>
+  {{ end }}
   <ul class="gallery-links">
     <li><a href="{{ "h1/" | relURL }}">H1 · Editorial Card</a><p>Warm ivory, Newsreader, and text navigation.</p></li>
     <li><a href="{{ "h2/" | relURL }}">H2 · Swiss Personal Minimalism</a><p>Geist, outline icons, and outlined navigation.</p></li>
@@ -9,7 +20,7 @@
   </ul>
   {{ if .page.Site.IsServer }}
     <h2 id="preview-settings">Preview settings</h2>
-    <p>Changes apply to all four H variants in this browser.</p>
+    <p>Changes apply to H1–H4 in this browser.</p>
     <div class="preview-settings">
       <label>Position <select data-setting="position"><option value="">Variant default</option><option value="center">Centered</option><option value="offset">Left offset</option></select></label>
       <label>Content width <select data-setting="width"><option value="">Variant default</option><option>520</option><option>560</option><option>600</option><option>640</option></select></label>

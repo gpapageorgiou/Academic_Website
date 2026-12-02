@@ -75,7 +75,16 @@
   --card-shift: 0px;
 }
 
-:root:is([data-card-theme="h4"]:not([data-appearance="light"]), [data-appearance="dark"]) {
+:root[data-card-theme="refined"] {
+  --card-width: 640px;
+  --portrait-size: clamp(8.5rem, 20vw, 9rem);
+  --portrait-ratio: 1;
+  --muted: #494c43;
+  --social-icon: block;
+  --social-label: none;
+}
+
+:root:is([data-card-theme="h4"]:not([data-appearance="light"]), [data-appearance="dark"], [data-card-theme="refined"][data-card-appearance="dark"]) {
   color-scheme: dark;
   --canvas: #1c201e;
   --ink: #e5e5dc;
@@ -101,7 +110,7 @@
   --nav-gap: 0.65rem;
 }
 
-:root:is([data-card-theme="h3"]:not([data-navigation]), [data-card-theme="h4"]:not([data-navigation]), [data-navigation="filled"]) {
+:root:is([data-card-theme="h3"]:not([data-navigation]), [data-card-theme="h4"]:not([data-navigation]), [data-navigation="filled"], [data-card-theme="refined"]) {
   --nav-background: var(--nav-surface);
   --nav-stroke: var(--nav-edge);
   --nav-underline: transparent;
@@ -306,7 +315,7 @@ a:focus-visible, select:focus-visible {
   text-decoration-color: currentColor;
 }
 
-:root:is([data-card-theme="h2"], [data-card-theme="h3"], [data-card-theme="h4"]):not([data-navigation="plain"]) .profile-card .navigation-items a:hover,
+:root:is([data-card-theme="h2"], [data-card-theme="h3"], [data-card-theme="h4"], [data-card-theme="refined"]):not([data-navigation="plain"]) .profile-card .navigation-items a:hover,
 :root:is([data-navigation="outline"], [data-navigation="filled"]) .profile-card .navigation-items a:hover {
   background: var(--nav-hover);
   text-decoration-color: transparent;
@@ -487,6 +496,32 @@ a:focus-visible, select:focus-visible {
   font-size: 0.9375rem;
 }
 
+.prototype-gallery > .gallery-links {
+  margin-top: 1.25rem;
+}
+
+[data-card-theme="refined"] .designation {
+  font-size: 0.84375rem;
+  letter-spacing: 0.015em;
+}
+
+[data-card-theme="refined"] .professional-links {
+  column-gap: 22px;
+}
+
+[data-card-theme="refined"] .professional-links a {
+  min-width: 24px;
+  min-height: 2rem;
+  justify-content: center;
+}
+
+[data-card-theme="refined"] .professional-links svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.7;
+  transform: scale(1.09);
+}
+
 .preview-settings {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
@@ -513,6 +548,12 @@ a:focus-visible, select:focus-visible {
 @media (min-width: 1024px) {
   .profile-card {
     left: var(--card-shift);
+  }
+}
+
+@media (min-width: 701px) and (min-height: 620px) {
+  [data-card-theme="refined"] .profile-body {
+    padding-bottom: calc(clamp(2.75rem, 7vh, 4.5rem) + 9vh);
   }
 }
 

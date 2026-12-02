@@ -1,5 +1,7 @@
 (() => {
   const root = document.documentElement;
+  if (root.dataset.cardTheme === "refined") return;
+
   const key = "gp-card-preview-settings";
   const allowed = {
     position: ["center", "offset"],
@@ -10,12 +12,24 @@
     navigation: ["outline", "filled", "plain"],
     appearance: ["light", "dark"],
   };
-  const settings = {};
+  const comparison = root.hasAttribute("data-profile-home") &&
+    ["h1", "h4"].includes(root.dataset.cardTheme) &&
+    new URLSearchParams(location.search).get("comparison") === "current";
+  const settings = comparison ? {
+    position: "offset",
+    width: "640",
+    portrait: "128",
+    heading: "serif",
+    links: "icons",
+    navigation: "filled",
+  } : {};
 
-  try {
-    Object.assign(settings, JSON.parse(localStorage.getItem(key) || "{}"));
-  } catch {
-    // Default settings remain available without browser storage.
+  if (!comparison) {
+    try {
+      Object.assign(settings, JSON.parse(localStorage.getItem(key) || "{}"));
+    } catch {
+      // Default settings remain available without browser storage.
+    }
   }
 
   function applySettings() {
