@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-card-theme="{{ .theme | default "h1" }}"{{ if eq .view "home" }} data-profile-home{{ end }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .page.Description | default "Grigorios Papageorgiou, biostatistician and Statistics Leader." }}">
+  <title>{{ if ne .view "home" }}{{ .page.Title }} | {{ end }}Grigorios Papageorgiou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="{{ "card/styles.css" | relURL }}">
+  <script src="{{ "card/theme.js" | relURL }}"></script>
+  {{ if .page.Site.IsServer }}<script src="{{ "card/preview-settings.js" | relURL }}"></script>{{ end }}
+</head>
+<body class="{{ if eq .view "home" }}profile-body{{ else }}interior-body{{ end }}">
+  {{ if ne .view "home" }}
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="interior-header site-frame">
+      <a class="wordmark" href="{{ "" | relURL }}" data-card-home aria-label="Grigorios Papageorgiou home">
+        <span class="wordmark-full">Grigorios Papageorgiou</span><span class="wordmark-short" aria-hidden="true">GP</span>
+      </a>
+      {{ partial "card/navigation.html" . }}
+    </header>
+  {{ end }}
+  {{ partial (printf "card/%s.html" .view) . }}
+</body>
+</html>

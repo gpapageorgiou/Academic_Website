@@ -1,0 +1,6 @@
+{{ $paper := .paper }}
+<p class="paper-metadata">
+  {{ if .showYear }}<time datetime="{{ $paper.Date.Format "2006-01-02" }}">{{ $paper.Date.Format "2006" }}</time>{{ end }}
+  {{ with $paper.Params.authors }}<span>{{ delimit . ", " }}</span>{{ end }}
+  {{ with $paper.Params.publication }}<em>{{ . | markdownify | plainify | replaceRE "^In " "" }}</em>{{ end }}
+</p>

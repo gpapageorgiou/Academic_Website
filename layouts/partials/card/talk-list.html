@@ -1,0 +1,15 @@
+<ul class="talk-list">
+  {{ range (where .Site.RegularPages "Section" "talk").ByDate.Reverse }}
+    {{ $talk := . }}
+    <li>
+      <a href="{{ .RelPermalink }}" data-card-link>{{ .Title }}</a>
+      <span class="talk-meta">{{ .Params.event }} · {{ .Date.Format "2006" }}
+        {{ with .Params.url_slides }}
+          {{ $slides := . | relURL }}
+          {{ with $talk.Resources.GetMatch . }}{{ $slides = .RelPermalink }}{{ end }}
+          · <a href="{{ $slides }}">Slides</a>
+        {{ end }}
+      </span>
+    </li>
+  {{ end }}
+</ul>

@@ -1,0 +1,8 @@
+<ul class="plain-links item-links">
+  {{ $links := .Params }}
+  {{ range $index, $value := $links }}
+    {{ if eq (mod $index 2) 0 }}
+      <li><a href="{{ index $links (add $index 1) }}">{{ $value }}</a></li>
+    {{ end }}
+  {{ end }}
+</ul>

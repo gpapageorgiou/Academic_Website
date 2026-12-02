@@ -1,0 +1,8 @@
+<main id="main" class="reading-frame prose" tabindex="-1">
+  <p class="back-link"><a href="{{ "talk/" | relURL }}" data-card-link>All talks</a></p>
+  <h1>{{ .page.Title }}</h1>
+  <p class="talk-meta">{{ .page.Params.event }} · {{ .page.Date.Format "January 2006" }}</p>
+  {{ partial "card/paper-links.html" .page }}
+  {{ with .page.Params.abstract }}<h2>Abstract</h2><div class="abstract">{{ . | markdownify }}</div>{{ end }}
+  {{ .page.Content }}
+</main>

@@ -1,0 +1,25 @@
+<main id="main" class="reading-frame listing" tabindex="-1">
+  <header class="page-heading">
+    <h1>Papers</h1>
+  </header>
+  <div class="papers">
+    {{ range (where .page.Site.RegularPages "Section" "publication").ByDate.Reverse }}
+      {{ $paper := . }}
+      {{ $description := .Params.summary }}
+      {{ if not $description }}
+        {{ with .Params.abstract }}
+          {{ $opening := replaceRE "(?i)^\\s*<b>[^<]+</b>\\s*<br\\s*/?>\\s*" "" . }}
+          {{ $description = $opening | replaceRE "(?is)\\s*<br\\s*/?>\\s*<b>.*$" "" | plainify | truncate 235 }}
+        {{ end }}
+      {{ end }}
+      <article class="paper-entry">
+        <div class="entry-copy">
+          <h2><a href="{{ .RelPermalink }}" data-card-link>{{ .Title }}</a></h2>
+          {{ with $description }}<p class="paper-description">{{ . }}</p>{{ end }}
+          {{ partial "card/paper-metadata.html" (dict "paper" $paper "showYear" true) }}
+          {{ partial "card/paper-links.html" . }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+</main>

@@ -1,0 +1,22 @@
+<main id="main" class="profile-card">
+  <div class="portrait-row">
+    {{ with .page.Site.GetPage "/author/home" }}
+      {{ with (.Resources.ByType "image").GetMatch "avatar.jpg" }}
+        {{ $portrait := .Fill "384x384 Center" }}
+        <img class="portrait" src="{{ $portrait.RelPermalink }}" width="384" height="384" alt="Grigorios Papageorgiou">
+      {{ end }}
+    {{ end }}
+    {{ if eq .theme "h3" }}
+      <img class="signature" src="{{ "card/signature.svg" | relURL }}" width="144" height="112" alt="">
+    {{ end }}
+  </div>
+  <div class="identity">
+    <h1>Grigorios Papageorgiou</h1>
+    <p class="designation">Biostatistician &amp; Statistics Leader</p>
+  </div>
+  <div class="introduction">
+    <p>I work in biostatistics at GSK’s Statistics and Data Science Innovation Hub. I study joint models that connect longitudinal measurements with disease progression and survival, and use them to update predictions and support clinical decisions as new evidence becomes available.</p>
+    {{ partial "card/professional-links.html" . }}
+  </div>
+  {{ partial "card/navigation.html" . }}
+</main>

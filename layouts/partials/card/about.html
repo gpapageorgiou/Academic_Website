@@ -1,0 +1,6 @@
+<main id="main" class="reading-frame prose" tabindex="-1">
+  <h1>{{ .page.Title }}</h1>
+  {{ .page.Content }}
+  <h2 id="talks">Talks</h2>
+  {{ partial "card/talk-list.html" .page }}
+</main>

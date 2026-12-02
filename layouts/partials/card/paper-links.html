@@ -1,0 +1,27 @@
+{{ $paper := . }}
+{{ $links := slice }}
+{{ with .Params.doi }}{{ $links = $links | append (dict "label" "DOI" "url" (printf "https://doi.org/%s" .)) }}{{ end }}
+{{ with .Resources.GetMatch (printf "%s.pdf" .File.ContentBaseName) }}
+  {{ $links = $links | append (dict "label" "PDF" "url" .RelPermalink) }}
+{{ else }}
+  {{ with .Params.url_pdf }}{{ $links = $links | append (dict "label" "PDF" "url" .) }}{{ end }}
+{{ end }}
+{{ range (slice (dict "key" "url_preprint" "label" "Preprint") (dict "key" "url_code" "label" "Code") (dict "key" "url_dataset" "label" "Data") (dict "key" "url_project" "label" "Project") (dict "key" "url_slides" "label" "Slides") (dict "key" "url_poster" "label" "Poster") (dict "key" "url_video" "label" "Video") (dict "key" "url_source" "label" "Source")) }}
+  {{ $label := .label }}
+  {{ with index $paper.Params .key }}{{ $links = $links | append (dict "label" $label "url" .) }}{{ end }}
+{{ end }}
+{{ range .Params.links }}
+  {{ if and .name .url }}{{ $links = $links | append (dict "label" .name "url" .url) }}{{ end }}
+{{ end }}
+{{ with .Resources.GetMatch "*.bib" }}
+  {{ $links = $links | append (dict "label" "BibTeX" "url" .RelPermalink) }}
+{{ end }}
+{{ with $links }}
+  <ul class="plain-links item-links">
+    {{ range . }}
+      {{ $url := .url | relURL }}
+      {{ with $paper.Resources.GetMatch .url }}{{ $url = .RelPermalink }}{{ end }}
+      <li><a href="{{ $url }}">{{ .label }}</a></li>
+    {{ end }}
+  </ul>
+{{ end }}
