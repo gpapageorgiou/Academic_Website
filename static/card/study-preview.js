@@ -5,12 +5,12 @@
   const root = document.documentElement;
   const settings = {
     font: ["geist", "manrope", "inter-tight", "newsreader"],
-    size: ["46", "38", "40", "42", "44"],
+    size: ["40", "38", "42", "44", "46"],
     weight: ["500", "550", "600"],
     body: ["18", "16", "17"],
-    bodyColor: ["default", "strong", "ink"],
+    bodyColor: ["strong", "default", "ink"],
     designation: ["olive", "neutral"],
-    designationSize: ["15", "13", "14", "16", "17", "18"],
+    designationSize: ["16", "13", "14", "15", "17", "18"],
     designationFont: ["body", "geist", "inter", "manrope", "inter-tight", "newsreader"],
     intro: ["b", "a"],
     icons: ["22", "18", "20", "24"],
