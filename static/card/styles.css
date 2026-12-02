@@ -76,6 +76,7 @@
 }
 
 :root[data-card-theme="refined"] {
+  --display: var(--grotesque);
   --card-width: 640px;
   --portrait-size: clamp(8.5rem, 20vw, 9rem);
   --portrait-ratio: 1;
