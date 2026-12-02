@@ -1,4 +1,6 @@
 +++
+archive_visible = false
+related_publications = [{ kind = "related-article", label = "Subsequent journal article", doi = "10.1007/s11684-022-0967-5" }]
 title = "The Clinical Impact and Long-Term Outcome of Tricuspid Regurgitation in Patients with Orthotopic Heart Transplantation"
 date = 2020-04-10T00:00:00
 
@@ -64,10 +66,8 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
-archive_only = true
 publication_year = 2020
 publication_kind = "Conference abstract"
-links = [{ name = "Subsequent journal article", url = "https://doi.org/10.1007/s11684-022-0967-5" }]
 
 [image]
   # Caption (optional)

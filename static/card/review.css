@@ -156,3 +156,99 @@
 @media (max-width: 650px) {
   [data-card-review] .profile-card .appearance-switch { margin-bottom: 0; }
 }
+
+.about-biography { display: flow-root; }
+.about-biography p + p { margin-top: 1rem; }
+
+.about-portrait {
+  float: right;
+  width: 176px;
+  margin: 0.25rem 0 1rem 1.625rem;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.about-portrait-profile { display: none; }
+
+.about-profile-block .about-portrait {
+  display: flex;
+  align-items: center;
+  float: none;
+  width: auto;
+  gap: 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
+.about-profile-block .about-portrait img {
+  width: clamp(72px, 23vw, 104px);
+  flex-shrink: 0;
+}
+
+.about-profile-block .about-portrait-profile {
+  display: grid;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  gap: 0.13rem;
+}
+
+.about-portrait-profile strong {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.research-themes:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.75rem;
+  margin: 0;
+}
+
+.research-themes dt { font-weight: 500; }
+.research-themes dd { margin: 0; color: var(--muted); }
+
+.research-interest-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.research-interest-list li + li { margin-top: 0.3rem; }
+
+.paper-citation > p {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.copy-citation {
+  margin-top: 0.5rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--link);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.copy-citation:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.copy-status { margin-inline-start: 0.5rem; color: var(--muted); font-size: 0.875rem; }
+.paper-bibtex { margin-top: 0.65rem; }
+
+@media (max-width: 640px) {
+  .about-portrait {
+    float: none;
+    width: 148px;
+    margin: 0 0 1.25rem;
+  }
+
+  .research-themes:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}

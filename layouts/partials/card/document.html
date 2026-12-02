@@ -47,6 +47,7 @@
   <link rel="stylesheet" href="{{ "card/styles.css" | relURL }}">
   <link rel="stylesheet" href="{{ "card/review.css" | relURL }}">
   <script src="{{ "card/theme.js" | relURL }}"></script>
+  {{ if eq .view "paper" }}<script defer src="{{ "card/citation.js" | relURL }}"></script>{{ end }}
   {{ if .page.Site.IsServer }}
     <script src="{{ "card/preview-settings.js" | relURL }}"></script>
     <script defer src="{{ "card/review-preview.js" | relURL }}"></script>

@@ -1,0 +1,12 @@
+{{- $journal := .Params.publication | default "" | markdownify | plainify | replaceRE "^In " "" -}}
+{{- if and .Params.authors .Params.publication_year $journal }}
+  <section class="paper-citation" aria-labelledby="paper-citation-title">
+    <h2 id="paper-citation-title">Citation</h2>
+    <p id="citation-text">{{ delimit .Params.authors ", " }} ({{ .Params.publication_year }}). {{ .Title }}{{ if not (findRE "[.?!]$" .Title) }}.{{ end }} {{ $journal }}{{ with .Params.volume }}, {{ . }}{{ end }}{{ with .Params.issue }}{{ if $.Params.volume }}({{ . }}){{ else }}, no. {{ . }}{{ end }}{{ end }}{{ with .Params.pages }}, {{ . }}{{ end }}.{{ with .Params.doi }} https://doi.org/{{ . }}{{ end }}</p>
+    <button class="copy-citation" type="button" aria-controls="citation-text" hidden>Copy citation</button>
+    <span class="copy-status" role="status"></span>
+    {{ with .Resources.GetMatch "*.bib" }}
+      <p class="paper-bibtex"><a href="{{ .RelPermalink }}" download>Download BibTeX</a></p>
+    {{ end }}
+  </section>
+{{- end }}

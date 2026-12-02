@@ -1,4 +1,6 @@
 +++
+publication_kind = "Letter to the editor"
+archive_visible = false
 title = "The right time-dependent statistics: This is the moment"
 date = 2018-12-01
 

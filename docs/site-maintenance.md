@@ -35,7 +35,7 @@ url_pdf = "paper.pdf"
 +++
 ```
 
-Omit unavailable fields, including DOI, PDF, and summary. `date` is the sorting key. When only the publication year or month is known, use the first day of that period for sorting and omit `publication_date`. The archive displays the publication year. Optional fields include `volume`, `issue`, `pages`, `publication_kind`, `url_fulltext`, `url_code`, `url_dataset`, `url_supplement`, and `links` for named resources. Put local PDFs and related files in the same bundle. A local file name can be used as its link. Keep established bundle names to preserve URLs. For a record retained at its old URL outside the main bibliography, use `archive_only = true`.
+Omit unavailable fields, including DOI, PDF, and summary. `date` is the sorting key. When only the publication year or month is known, use the first day of that period for sorting and omit `publication_date`. The archive displays the publication year. Optional fields include `volume`, `issue`, `pages`, `publication_kind`, `url_fulltext`, `url_code`, `url_dataset`, `url_supplement`, and `links` for named resources. Put local PDFs and related files in the same bundle. A local file name can be used as its link. Keep established bundle names to preserve URLs.
 
 The development filter reads `featured` and `research_category`. Use `methodology` or `clinical` only after deciding how to classify a paper. Entries without a category remain visible under All papers.
 

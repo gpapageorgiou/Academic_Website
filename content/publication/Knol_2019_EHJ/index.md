@@ -1,4 +1,7 @@
 +++
+publication_kind = "Discussion forum commentary"
+archive_visible = false
+related_publications = [{ kind = "commentary-on", label = "Article discussed", doi = "10.1093/eurheartj/ehy581" }]
 title = "What to do with the equipoise?"
 date = 2019-06-07
 

@@ -7,5 +7,7 @@
     <h2>Abstract</h2>
     <div class="abstract">{{ . | markdownify }}</div>
   {{ end }}
+  {{ partial "card/paper-citation.html" .page }}
+  {{ partial "card/paper-relations.html" .page }}
   {{ .page.Content }}
 </main>

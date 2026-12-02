@@ -1,0 +1,28 @@
+{{- $authors := .paper.Params.authors | default slice -}}
+{{- $profile := .paper.Site.GetPage "/author/home" -}}
+{{- $aliases := $profile.Params.bibliographic_names | default slice -}}
+{{- $position := -1 -}}
+{{- $matchCount := 0 -}}
+{{- range $index, $name := $authors -}}
+  {{- if or (eq $name $profile.Params.name) (in $aliases $name) -}}
+    {{- $position = $index -}}
+    {{- $matchCount = add $matchCount 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- $short := and (eq .abbreviate true) (gt (len $authors) 8) -}}
+{{- $nameAfterPrefix := and $short (eq $matchCount 1) (ge $position 3) -}}
+{{- $limit := cond $short 3 (len $authors) -}}
+{{- with $authors }}
+  <p class="paper-metadata paper-authors">
+    {{- range $index, $name := first $limit . -}}
+      {{- if $index }}, {{ end -}}
+      {{- if and (eq $matchCount 1) (eq $index $position) -}}
+        <strong>{{ $name }}</strong>
+      {{- else -}}{{- $name -}}{{- end -}}
+    {{- end -}}
+    {{- if $nameAfterPrefix -}}
+      {{- if gt $position 3 }}, …{{ end -}}, <strong>{{ index . $position }}</strong>
+    {{- end -}}
+    {{- if and $short (or (not $nameAfterPrefix) (lt $position (sub (len .) 1))) }} et al.{{ end -}}
+  </p>
+{{- end -}}

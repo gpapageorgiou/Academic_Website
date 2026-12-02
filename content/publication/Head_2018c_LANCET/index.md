@@ -1,4 +1,6 @@
 +++
+archive_visible = false
+related_publications = [{ kind = "reply-to", label = "Original pooled analysis", doi = "10.1016/S0140-6736(18)30423-9" }, { kind = "corrected-by", label = "Published correction to the reply", doi = "10.1016/S0140-6736(18)32474-7" }]
 title = "Interpretation of results of pooled analysis of individual patient data – Authors’ reply"
 date = 2018-09-01
 

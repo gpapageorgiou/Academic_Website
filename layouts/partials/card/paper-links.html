@@ -14,9 +14,6 @@
 {{ range .Params.links }}
   {{ if and .name .url }}{{ $links = $links | append (dict "label" .name "url" .url) }}{{ end }}
 {{ end }}
-{{ with .Resources.GetMatch "*.bib" }}
-  {{ $links = $links | append (dict "label" "BibTeX" "url" .RelPermalink) }}
-{{ end }}
 {{ with $links }}
   <ul class="plain-links item-links">
     {{ range . }}

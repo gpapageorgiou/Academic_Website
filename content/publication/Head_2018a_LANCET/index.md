@@ -1,4 +1,5 @@
 +++
+related_publications = [{ kind = "has-reply", label = "Authors’ reply", doi = "10.1016/S0140-6736(18)31779-3" }]
 title = "Mortality after coronary artery bypass grafting versus percutaneous coronary intervention with stenting for coronary artery disease: a pooled analysis of individual patient data"
 date = 2018-03-01
 

@@ -12,10 +12,10 @@
     </div>
   {{ end }}
   <div class="papers">
-    {{ range (where (where .page.Site.RegularPages "Section" "publication") ".Params.archive_only" "ne" true).ByDate.Reverse }}
+    {{ range (where (where .page.Site.RegularPages "Section" "publication") ".Params.archive_visible" "ne" false).ByDate.Reverse }}
       <article class="paper-entry"{{ if .Site.IsServer }} data-category="{{ .Params.research_category | default "" }}" data-selected="{{ .Params.featured | default false }}"{{ end }}>
         <h2><a href="{{ .RelPermalink }}" data-card-link>{{ .Title }}</a></h2>
-        {{ partial "card/paper-metadata.html" (dict "paper" . "showYear" true) }}
+        {{ partial "card/paper-metadata.html" (dict "paper" . "showYear" true "abbreviate" true) }}
         {{ with .Params.summary }}<p class="paper-description">{{ . }}</p>{{ end }}
         {{ partial "card/paper-links.html" . }}
       </article>

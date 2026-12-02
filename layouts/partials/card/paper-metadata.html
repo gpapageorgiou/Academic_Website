@@ -1,14 +1,6 @@
 {{- $paper := .paper -}}
 {{- $year := $paper.Params.publication_year | default ($paper.Date.Format "2006") -}}
-{{- $profile := $paper.Site.GetPage "/author/home" -}}
-{{ with $paper.Params.authors }}
-  <p class="paper-metadata paper-authors">
-    {{- range $index, $author := . -}}
-      {{- if $index }}, {{ end -}}
-      {{- if or (eq $author $profile.Params.name) (in (slice "G. Papageorgiou" "Grigorius Papageorgiou") $author) -}}<strong>{{ $author }}</strong>{{- else -}}{{ $author }}{{- end -}}
-    {{- end -}}
-  </p>
-{{ end }}
+{{ partial "card/paper-authors.html" . }}
 <p class="paper-metadata">
   {{ with $paper.Params.publication }}<em>{{ . | markdownify | plainify | replaceRE "^In " "" }}</em>{{ end }}
   {{ if .showYear }}<time datetime="{{ $paper.Params.publication_date | default $year }}">{{ $year }}</time>{{ end }}

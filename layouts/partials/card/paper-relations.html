@@ -1,0 +1,17 @@
+{{- $papers := where .Site.RegularPages "Section" "publication" -}}
+{{- with .Params.related_publications }}
+  <section class="paper-relations" aria-labelledby="paper-relations-title">
+    <h2 id="paper-relations-title">Related publications and notices</h2>
+    <ul class="plain-links item-links">
+      {{ range . }}
+        <li>
+          {{ $relation := . }}
+          {{ $url := printf "https://doi.org/%s" .doi }}
+          {{ $local := first 1 (where $papers ".Params.doi" "eq" .doi) }}
+          {{ with $local }}{{ $url = (index . 0).RelPermalink }}{{ end }}
+          <a href="{{ $url }}"{{ if $local }} data-card-link{{ end }}>{{ $relation.label }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{- end }}

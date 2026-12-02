@@ -23,13 +23,21 @@ portrait = "avatar.jpg"
 cv_path = "files/Academic_CV.pdf"
 personal_intro = "Outside my scientific work, I have a particular interest in photography, literature and music."
 photography_url = "https://shotstorylong.com/"
+bibliographic_names = ["G. Papageorgiou", "Grigorius Papageorgiou"]
 research_interests = [
   "Disease progression and multi-state modelling",
-  "Joint modelling and longitudinal data",
-  "Survival analysis and dynamic prediction",
+  "Joint modelling of longitudinal and survival data",
+  "Dynamic prediction and integrated disease models",
   "Clinical development and quantitative decision-making",
   "Simulation and uncertainty quantification",
-  "Scientific computing"
+  "Scientific computing and statistical software"
+]
+research_themes = [
+  { title = "Disease modelling", description = "Disease progression, multi-state models and patient trajectories." },
+  { title = "Statistical methodology", description = "Joint modelling, longitudinal data and survival analysis." },
+  { title = "Quantitative decision-making", description = "Clinical development, endpoint evaluation and treatment effects." },
+  { title = "Simulation and uncertainty", description = "Predictive modelling, simulation and uncertainty quantification." },
+  { title = "Scientific computing", description = "Statistical software and computational methods." }
 ]
 
 # Short bio (displayed in user profile at end of posts)
@@ -111,11 +119,3 @@ Before joining GSK, I was a doctoral and postdoctoral researcher in biostatistic
 My earlier experience also includes statistical research and consultancy across cardiovascular, metabolic and infectious diseases, as well as providing scientific and regulatory advice as a part-time methodological assessor at the Dutch Medicines Evaluation Board (CBG-MEB), part of the European medicines regulatory network.
 
 I have authored and co-authored methodological and clinical publications and contributed to open-source statistical software, including JMbayes2, JMbayes and rQuote.
-
-I am broadly interested in statistical methods that combine methodological rigour, clinical interpretability and practical relevance, particularly in settings where decisions must be made under uncertainty.
-
-
-
-      
-
-

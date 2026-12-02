@@ -1,4 +1,5 @@
 +++
+related_publications = [{ kind = "related-abstract", label = "Related conference abstract", doi = "10.1016/j.healun.2020.01.647" }]
 title = "The clinical impact of tricuspid regurgitation in patients with a biatrial orthotopic heart transplant"
 authors = ["Kevin M. Veen","Grigorios Papageorgiou","Casper F. Zijderhand","Mostafa M. Mokhles","Jasper J. Brugts","Olivier C. Manintveld","Alina A. Constantinescu","Jos A. Bekkers","Johanna J. M. Takkenberg","Ad J. J. C. Bogers","Kadir Caliskan"]
 doi = "10.1007/s11684-022-0967-5"

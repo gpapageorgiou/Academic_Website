@@ -4,6 +4,14 @@ document.addEventListener("DOMContentLoaded", () => {
     section.hidden = parameters.get(section.dataset.previewOption) !== "on";
   }
 
+  const biography = document.querySelector("[data-about-biography]");
+  if (biography) {
+    biography.classList.toggle("about-profile-block", parameters.get("portrait") === "profile");
+    const showList = parameters.get("interests") === "list";
+    document.querySelector(".research-themes").hidden = showList;
+    document.querySelector(".research-interest-list").hidden = !showList;
+  }
+
   if (parameters.get("icons") === "larger") {
     document.querySelectorAll(".professional-links svg").forEach((icon) => {
       icon.style.width = "24px";

@@ -1,4 +1,5 @@
 +++
+related_publications = [{ kind = "corrected-by", label = "Published erratum", doi = "10.1371/journal.pmed.1004159" }]
 title = "Immunogenicity and reactogenicity of SARS-CoV-2 vaccines in people living with HIV in the Netherlands: A nationwide prospective cohort study"
 authors = ["Kathryn S. Hensley","Marlou J. Jongkees","Daryl Geers","Corine H. GeurtsvanKessel","Yvonne M. Mueller","Virgil A.S.H. Dalm","Grigorios Papageorgiou","Hanka Steggink","Alicja Gorska","Susanne Bogers","Jan G. den Hollander","Wouter F.W. Bierman","Luc B.S. Gelinck","Emile F. Schippers","Heidi S.M. Ammerlaan","Marc van der Valk","Marit G.A. van Vonderen","Corine E. Delsing","Elisabeth H. Gisolf","Anke H.W. Bruns","Fanny N. Lauw","Marvin A.H. Berrevoets","Kim C.E. Sigaloff","Robert Soetekouw","Judith Branger","Quirijn de Mast","Adriana J.J. Lammers","Selwyn H. Lowe","Rory D. de Vries","Peter D. Katsikis","Bart J.A. Rijnders","Kees Brinkman","Anna H.E. Roukens","Casper Rokx"]
 doi = "10.1371/journal.pmed.1003979"
