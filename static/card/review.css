@@ -56,12 +56,6 @@
 
 [data-card-review] .portrait-row { position: relative; }
 
-.homepage-graphic-filter { position: absolute; }
-
-[data-card-review]:not([data-card-appearance="dark"]) .homepage-graphic {
-  filter: url(#homepage-graphic-alpha);
-}
-
 @media (max-width: 20rem) {
   .homepage-graphic { display: none; }
 }

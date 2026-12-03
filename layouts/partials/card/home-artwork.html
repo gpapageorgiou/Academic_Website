@@ -1,7 +1,5 @@
 {{- $variant := . -}}
-{{- $baselineDark := resources.Get "card/preview/identity/home/a-dark.svg" -}}
 <style>
-  [data-card-review] .homepage-graphic[data-artwork] { filter: none; }
   [data-card-review]:not([data-card-appearance="dark"]) .homepage-graphic-dark,
   [data-card-review][data-card-appearance="dark"] .homepage-graphic-light { display: none; }
   {{ if ne $variant "a" }}
@@ -14,11 +12,13 @@
 </style>
 {{ range slice "light" "dark" }}
   {{- $theme := . -}}
+  {{- $small := resources.Get (printf "card/home-artwork/a-%s.svg" $theme) -}}
   <picture>
     {{ if ne $variant "a" }}
-      {{- $file := resources.Get (printf "card/preview/identity/home/%s-%s.svg" $variant $theme) -}}
+      {{- $directory := cond (eq $variant "b") "card/home-artwork" "card/preview/identity/home" -}}
+      {{- $file := resources.Get (printf "%s/%s-%s.svg" $directory $variant $theme) -}}
       <source media="(min-width: 700px)" srcset="{{ $file.RelPermalink }}" width="{{ if eq $variant "b" }}835{{ else }}1041{{ end }}" height="400">
     {{ end }}
-    <img class="homepage-graphic homepage-graphic-{{ $theme }}" data-artwork src="{{ if eq $theme "dark" }}{{ $baselineDark.RelPermalink }}{{ else }}{{ (resources.Get "card/preview/identity/home/a-light.svg").RelPermalink }}{{ end }}" width="540" height="400" alt="">
+    <img class="homepage-graphic homepage-graphic-{{ $theme }}" data-artwork src="{{ $small.RelPermalink }}" width="540" height="400" alt="" loading="lazy">
   </picture>
 {{ end }}

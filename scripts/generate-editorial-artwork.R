@@ -1,6 +1,6 @@
 # Run from the repository root: Rscript --vanilla scripts/generate-editorial-artwork.R [output.svg]
 args <- commandArgs(trailingOnly = TRUE)
-output <- if (length(args)) args[1] else "content/author/home/folded-surface.svg"
+output <- if (length(args)) args[1] else "assets/card/preview/identity/home/original-folded-surface.svg"
 set.seed(27481)
 
 palette <- c("#7B8063", "#6D7454", "#A29986", "#987A5D", "#B3A58F")

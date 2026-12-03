@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 IDENTITY = ROOT / 'assets/card/preview/identity'
 BANNERS = IDENTITY / 'banners'
 HOME = IDENTITY / 'home'
-ORIGINAL = ROOT / 'content/author/home/folded-surface.svg'
+RELEASE_HOME = ROOT / 'assets/card/home-artwork'
+ORIGINAL = HOME / 'original-folded-surface.svg'
 CIRCLE = re.compile(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="(#[A-F0-9]+)" opacity="([\d.]+)"/>')
 
 
@@ -43,8 +44,9 @@ def generate_home(original, ivory, charcoal):
     sy, ty = linear_regression(iy, oy)
     assert max(abs(p - (sx*q + tx)) for p, q in zip(ox, ix)) < .02
     assert max(abs(p - (sy*q + ty)) for p, q in zip(oy, iy)) < .02
-    HOME.mkdir(parents=True, exist_ok=True)
     for variant, width in [('a', 540), ('b', 835), ('c', 1041)]:
+        output = HOME if variant == 'c' else RELEASE_HOME
+        output.mkdir(parents=True, exist_ok=True)
         for theme in ('light', 'dark'):
             markup = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 35 {width} 400">']
             for existing, expanded, dark in zip(original, ivory, charcoal):
@@ -62,7 +64,7 @@ def generate_home(original, ivory, charcoal):
                     alpha = min(1, float(opacity) * 1.40)
                 markup.append(f'  {point_markup(x, y, radius, colour, f"{alpha:.4f}")}')
             markup.append('</svg>')
-            (HOME / f'{variant}-{theme}.svg').write_text('\n'.join(markup) + '\n', encoding='utf-8')
+            (output / f'{variant}-{theme}.svg').write_text('\n'.join(markup) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

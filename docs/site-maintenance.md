@@ -19,7 +19,7 @@ The homepage and metadata expand the affiliation placeholders in the profile rec
 
 ## Homepage artwork
 
-The original 356-point SVG lives at `content/author/home/folded-surface.svg`. From the repository root, `Rscript --vanilla scripts/generate-editorial-artwork.R` reproduces it. Pass an output path to regenerate a separate reference file. The homepage applies the approved 1.32× alpha filter in light mode. Historical placement and opacity studies live under `assets/card/preview/` outside the release output. The LinkedIn and favicon studies are delivered separately.
+The original 356-point SVG lives at `assets/card/preview/identity/home/original-folded-surface.svg`. From the repository root, `Rscript --vanilla scripts/generate-editorial-artwork.R` reproduces it. Pass an output path to generate a separate reference file. The homepage uses the approved expanded composition with restrained artwork below 700 px. The [professional identity notes](professional-identity.md) cover the release artwork and archived studies.
 
 ## Add a publication
 

@@ -1,5 +1,7 @@
 {{- $profile := .page.Site.GetPage "/author/home" -}}
 {{- $artworkPreview := getenv "HUGO_ARTWORK_PREVIEW" -}}
+{{- $artwork := "b" -}}
+{{- if in (slice "a" "c") $artworkPreview }}{{ $artwork = $artworkPreview }}{{ end -}}
 <main id="main" class="profile-card">
   <div class="portrait-row">
     {{ with ($profile.Resources.ByType "image").GetMatch $profile.Params.portrait }}
@@ -14,20 +16,7 @@
       <img class="signature" src="{{ (resources.Get "card/preview/signature.svg").RelPermalink }}" width="144" height="112" alt="">
     {{ end }}
     {{ if eq .theme "review" }}
-      {{ if in (slice "a" "b" "c") $artworkPreview }}
-        {{ partial "card/artwork-preview.html" $artworkPreview }}
-      {{ else }}
-      {{ with $profile.Resources.GetMatch "folded-surface.svg" }}
-        <img class="homepage-graphic" src="{{ .RelPermalink }}" width="540" height="400" alt="">
-      {{ end }}
-      <svg class="homepage-graphic-filter" width="0" height="0" aria-hidden="true" focusable="false">
-        <defs>
-          <filter id="homepage-graphic-alpha" color-interpolation-filters="sRGB">
-            <feComponentTransfer><feFuncA type="linear" slope="1.32"/></feComponentTransfer>
-          </filter>
-        </defs>
-      </svg>
-      {{ end }}
+      {{ partial "card/home-artwork.html" $artwork }}
     {{ end }}
   </div>
   <div class="identity">
