@@ -1,0 +1,2 @@
+{{- $portrait := .image.Fill "352x440 Center" -}}
+<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="{{ .alt }}"{{ if .priority }} fetchpriority="high"{{ end }}>

@@ -1,0 +1,38 @@
+<main id="main" class="reading-frame listing" tabindex="-1">
+  <header class="page-heading"><h1>Papers</h1></header>
+  {{ $papers := (where (where .page.Site.RegularPages "Section" "publication") ".Params.archive_visible" "ne" false).ByDate.Reverse }}
+  {{ $active := .page.Params.paper_filter | default "all" }}
+  {{ if eq $active "first-author" }}
+    {{ $profile := .page.Site.GetPage "/author/home" }}
+    {{ $names := union (slice $profile.Params.name) ($profile.Params.bibliographic_names | default slice) }}
+    {{ $firstAuthorPapers := slice }}
+    {{ range $papers }}
+      {{ $leadAuthors := union (first 1 (.Params.authors | default slice)) (.Params.shared_first_authors | default slice) }}
+      {{ if intersect $names $leadAuthors }}
+        {{ $firstAuthorPapers = $firstAuthorPapers | append . }}
+      {{ end }}
+    {{ end }}
+    {{ $papers = $firstAuthorPapers }}
+  {{ else if ne $active "all" }}
+    {{ $papers = where $papers ".Params.research_category" $active }}
+  {{ end }}
+  <nav class="papers-view-links" aria-label="Filter papers">
+    <ul class="plain-links">
+      <li><a href="{{ "papers/" | relURL }}" data-card-link{{ if eq $active "all" }} aria-current="page"{{ end }}>All papers</a></li>
+      <li><a href="{{ "papers/first-author/" | relURL }}" data-card-link{{ if eq $active "first-author" }} aria-current="page"{{ end }}>First &amp; co-first author</a></li>
+      <li><a href="{{ "papers/methodology/" | relURL }}" data-card-link{{ if eq $active "methodology" }} aria-current="page"{{ end }}>Methodology</a></li>
+      <li><a href="{{ "papers/clinical-and-applied/" | relURL }}" data-card-link{{ if eq $active "clinical" }} aria-current="page"{{ end }}>Applied research</a></li>
+    </ul>
+    <p class="papers-view-count">{{ len $papers }} {{ if eq (len $papers) 1 }}paper{{ else }}papers{{ end }}</p>
+  </nav>
+  <div class="papers">
+    {{ range $papers }}
+      <article class="paper-entry">
+        <h2><a href="{{ .RelPermalink }}" data-card-link>{{ .Title }}</a></h2>
+        {{ partial "card/paper-metadata.html" (dict "paper" . "showYear" true "abbreviate" true) }}
+        {{ with .Params.summary }}<p class="paper-description">{{ . }}</p>{{ end }}
+        {{ partial "card/paper-links.html" . }}
+      </article>
+    {{ end }}
+  </div>
+</main>

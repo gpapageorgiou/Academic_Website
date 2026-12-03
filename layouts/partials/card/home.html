@@ -1,0 +1,31 @@
+{{- $profile := .page.Site.GetPage "/author/home" -}}
+{{- $artworkPreview := getenv "HUGO_ARTWORK_PREVIEW" -}}
+{{- $artwork := "b" -}}
+{{- if in (slice "a" "c") $artworkPreview }}{{ $artwork = $artworkPreview }}{{ end -}}
+<main id="main" class="profile-card">
+  <div class="portrait-row">
+    {{ with ($profile.Resources.ByType "image").GetMatch $profile.Params.portrait }}
+      {{ if eq $.theme "review" }}
+        {{ partial "card/profile-portrait.html" (dict "image" . "alt" $profile.Params.name "class" "home-portrait" "priority" true) }}
+      {{ else }}
+        {{ $portrait := .Fill "384x384 Center" }}
+        <img class="portrait" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="{{ $profile.Params.name }}" fetchpriority="high">
+      {{ end }}
+    {{ end }}
+    {{ if eq .theme "h3" }}
+      <img class="signature" src="{{ (resources.Get "card/preview/signature.svg").RelPermalink }}" width="144" height="112" alt="">
+    {{ end }}
+    {{ if eq .theme "review" }}
+      {{ partial "card/home-artwork.html" $artwork }}
+    {{ end }}
+  </div>
+  <div class="identity">
+    <h1>{{ $profile.Params.name }}</h1>
+    <p class="designation">{{ $profile.Params.role }}</p>
+  </div>
+  <div class="introduction">
+    <p>{{ partial "card/profile-text.html" (dict "profile" $profile "text" $profile.Params.homepage_intro) }}</p>
+    {{ partial "card/professional-links.html" . }}
+  </div>
+  {{ partial "card/navigation.html" . }}
+</main>

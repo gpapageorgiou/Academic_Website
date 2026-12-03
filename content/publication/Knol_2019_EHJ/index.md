@@ -1,9 +1,12 @@
 +++
+publication_kind = "Discussion forum commentary"
+archive_visible = false
+related_publications = [{ kind = "commentary-on", label = "Article discussed", doi = "10.1093/eurheartj/ehy581" }]
 title = "What to do with the equipoise?"
-date = 2019-03-10T00:00:00
+date = 2019-06-07
 
 # Authors. Comma separated list, e.g. `["Bob Smith", "David Jones"]`.
-authors = ["Wiebe G Knol", "Grigorios Papageorgiou", "Mostafa M Mokhles"]
+authors = ["Wiebe G. Knol","Grigorios Papageorgiou","Mostafa M. Mokhles"]
 
 # Publication type.
 # Legend:
@@ -17,7 +20,7 @@ authors = ["Wiebe G Knol", "Grigorios Papageorgiou", "Mostafa M Mokhles"]
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *Opthalmology*"
+publication = "European Heart Journal"
 publication_short = ""
 
 # Abstract.
@@ -64,6 +67,12 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+publication_year = 2019
+volume = "40"
+issue = "22"
+pages = "1815"
+publication_date = "2019-06-07"
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"

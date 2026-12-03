@@ -1,0 +1,11 @@
+<main id="main" class="reading-frame prose" tabindex="-1">
+  {{ $profile := .page.Site.GetPage "/author/home" }}
+  <h1>CV</h1>
+  {{ with $profile.Params.cv_path }}
+    {{ $file := . | relURL }}
+    <ul class="plain-links item-links cv-links">
+      <li><a href="{{ $file }}" target="_blank" rel="noopener" aria-label="View academic CV (PDF, opens in a new tab)">View academic CV (PDF)</a></li>
+      <li><a href="{{ $file }}" download aria-label="Download PDF, academic CV">Download PDF</a></li>
+    </ul>
+  {{ end }}
+</main>

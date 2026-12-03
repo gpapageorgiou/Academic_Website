@@ -1,0 +1,272 @@
+@font-face {
+  font-family: "Geist Review";
+  src: url("fonts/geist-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+}
+
+:root[data-card-review] {
+  --review-portrait-width: 176px;
+  --display: "Geist Review", system-ui, sans-serif;
+  --body: var(--display);
+  --name-size: clamp(2rem, 8.5vw, 2.5rem);
+  --name-spacing: -0.03em;
+  --ink: #252923;
+  --muted: #50554b;
+  --rule: #d5d1c6;
+  --nav-surface: #eae7de;
+  --designation: #626d50;
+  --intro-ink: #383d33;
+  --soft-border: #dedbd0;
+}
+
+:root[data-card-review]:not([data-card-appearance="dark"]) {
+  --canvas: #f8f6f0;
+  --muted: #686b61;
+  --nav-surface: #edeae1;
+  --rule: #dad6cb;
+}
+
+:root[data-card-review][data-card-appearance="dark"] {
+  --ink: #e8e7df;
+  --muted: #c5cac1;
+  --rule: #424a42;
+  --nav-surface: #272f29;
+  --designation: #b2be98;
+  --intro-ink: #dce0d8;
+  --soft-border: #384139;
+}
+
+.home-portrait {
+  width: var(--review-portrait-width);
+  height: auto;
+  border-radius: 4px;
+}
+
+.homepage-graphic {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  transform: translateY(-50%);
+  width: min(11rem, max(0px, calc(100% - var(--review-portrait-width) - 1.25rem)));
+  height: auto;
+  pointer-events: none;
+}
+
+[data-card-review] .portrait-row { position: relative; }
+
+@media (max-width: 20rem) {
+  .homepage-graphic { display: none; }
+}
+
+[data-card-review] .identity h1 { line-height: 1.15; }
+
+[data-card-review] .designation {
+  color: var(--designation);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+[data-card-review] .introduction { padding-bottom: 1.125rem; }
+
+[data-card-review] .introduction > p {
+  color: var(--intro-ink);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+[data-card-review] .professional-links {
+  flex-wrap: nowrap;
+  gap: 0;
+  margin-top: 1.375rem;
+  margin-inline-start: -10px;
+}
+
+[data-card-review] .professional-links a {
+  width: 42px;
+  min-height: 42px;
+}
+
+[data-card-review] .professional-links svg {
+  width: 22px;
+  height: 22px;
+  transform: none;
+}
+
+[data-card-review] .profile-card .navigation-items a {
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+[data-card-review] .profile-card .navigation-items a:not(:hover) {
+  border-color: var(--soft-border);
+}
+
+[data-card-review] .appearance-switch {
+  width: 42px;
+  min-height: 42px;
+}
+
+[data-card-review] .appearance-icon {
+  width: 20px;
+  height: 20px;
+}
+
+[data-card-review] .reading-frame {
+  max-width: 48rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+[data-card-review] .interior-header { min-height: 4.5rem; }
+[data-card-review] .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  font-size: 1.1875rem;
+}
+
+[data-card-review] .interior-header .navigation-items a {
+  min-inline-size: 24px;
+  justify-content: center;
+}
+
+[data-card-review] .reading-frame h1 {
+  font-size: clamp(2rem, 4.5vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
+
+[data-card-review] :is(.paper-entry h2, .prose h2) {
+  font-size: clamp(1.375rem, 2.6vw, 1.5rem);
+  line-height: 1.33;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+[data-card-review] .paper-entry { padding-block: 1.35rem 1.5rem; }
+[data-card-review] .paper-description { margin-top: 0.75rem; }
+[data-card-review] .paper-metadata { color: var(--muted); font-size: 0.875rem; }
+[data-card-review] .paper-metadata strong { color: var(--ink); font-weight: 600; }
+[data-card-review] .paper-metadata + .paper-metadata { margin-top: 0.2rem; }
+[data-card-review] .item-links { column-gap: 1rem; margin-top: 0.55rem; }
+[data-card-review] .item-links a { display: inline-block; padding-block: 0.16rem; }
+
+.education {
+  padding: 0;
+  list-style: none;
+}
+
+.education li {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 0.75rem;
+  padding-block: 0.65rem;
+}
+
+.education time {
+  padding-top: 0.14rem;
+  color: var(--designation);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.education strong { font-weight: 500; }
+.education span { display: block; color: var(--muted); }
+
+.papers-view-links {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.papers-view-links a { text-decoration: none; }
+
+.papers-view-links a:hover,
+.papers-view-links a:focus-visible { text-decoration: underline; }
+
+.papers-view-links a[aria-current="page"] {
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.papers-view-count { margin: 0.3rem 0 0; color: var(--muted); }
+
+
+@media (max-width: 650px) {
+  [data-card-review] .profile-card .appearance-switch { margin-bottom: 0; }
+}
+
+.about-biography { display: flow-root; }
+.about-biography p + p { margin-top: 1rem; }
+
+.about-portrait {
+  float: right;
+  width: var(--review-portrait-width, 176px);
+  margin: 0.25rem 0 1rem 1.625rem;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.research-interest-list { margin: 0; }
+
+.research-interest-list > div + div { margin-block-start: 0.875rem; }
+
+.research-interest-list dt {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.research-interest-list dd {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.96875rem;
+  line-height: 1.5;
+}
+
+.paper-citation > p {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.copy-citation {
+  margin-top: 0.5rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--link);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.copy-citation:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.copy-status { margin-inline-start: 0.5rem; color: var(--muted); font-size: 0.875rem; }
+.paper-bibtex { margin-top: 0.65rem; }
+
+@media (max-width: 640px) {
+  :root[data-card-review] { --review-portrait-width: 148px; }
+  .about-portrait {
+    float: none;
+    width: 148px;
+    margin: 0 0 1.25rem;
+  }
+
+}
+
+.talk-detail .abstract p + p { margin-block-start: 1.05rem; }
+.talk-detail .item-links { margin-block: 0.65rem 1.15rem; }
+.cv-links { margin-block-start: 1rem; }

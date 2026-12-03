@@ -1,0 +1,16 @@
+name = "JMbayes"
+weight = 20
+description = "An R package for Bayesian joint modelling of longitudinal and time-to-event data."
+contribution = "I contributed functionality for dynamic survival prediction from multivariate joint models and for joint models combining multivariate longitudinal data with multi-state processes. Dimitris Rizopoulos is the package author and maintainer."
+
+[[links]]
+  label = "Documentation"
+  url = "https://cran.r-project.org/web/packages/JMbayes/refman/JMbayes.html"
+
+[[links]]
+  label = "GitHub"
+  url = "https://github.com/drizopoulos/JMbayes"
+
+[[links]]
+  label = "CRAN"
+  url = "https://cran.r-project.org/package=JMbayes"

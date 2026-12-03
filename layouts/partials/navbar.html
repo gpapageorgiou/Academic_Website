@@ -72,6 +72,12 @@
         {{ end }}
         {{ end }}
 
+        {{ with $.Site.GetPage "/author/home" }}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ "cv/" | relURL }}"><span>CV</span></a>
+          </li>
+        {{ end }}
+
       {{ if not $align_right | and (.IsTranslated | or .Site.Menus.main_right | or .Site.Params.search.engine | or .Site.Params.day_night) }}
       </ul>
       <ul class="navbar-nav ml-auto">

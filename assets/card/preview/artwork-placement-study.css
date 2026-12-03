@@ -1,0 +1,23 @@
+/* Historical homepage placement comparison. Kept for reference outside static output. */
+.homepage-graphic {
+  position: absolute;
+  inset-block-start: 1.75rem;
+  inset-inline-end: 0;
+  width: min(11rem, max(0px, calc(100% - var(--review-portrait-width) - 1.25rem)));
+  height: auto;
+  pointer-events: none;
+}
+
+.profile-card:has(#graphic-below-navigation:target) .homepage-graphic {
+  inset-block-start: calc(100% + 0.6rem);
+  width: 7rem;
+}
+
+@media (min-width: 70rem) {
+  .profile-card:has(#graphic-outer-right:target) .homepage-graphic {
+    inset-block-start: 3.5rem;
+    inset-inline-start: calc(100% + 1.75rem);
+    inset-inline-end: auto;
+    width: 12.5rem;
+  }
+}

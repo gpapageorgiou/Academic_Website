@@ -1,0 +1,41 @@
+<main id="main" class="reading-frame prose prototype-gallery" tabindex="-1">
+  <h1>{{ .page.Title }}</h1>
+  <h2>Prototype H</h2>
+  <ul class="plain-links">
+    <li><a href="{{ "final/" | relURL }}">Final refinement · Automatic</a></li>
+    <li><a href="{{ "final/" | relURL }}?appearance=light">Final refinement · Light</a></li>
+    <li><a href="{{ "final/" | relURL }}?appearance=dark">Final refinement · Dark</a></li>
+  </ul>
+  <ul class="plain-links item-links">
+    <li><a href="{{ "refined/" | relURL }}">Refined · Automatic</a></li>
+    <li><a href="{{ "refined/" | relURL }}?appearance=light">Refined · Light</a></li>
+    <li><a href="{{ "refined/" | relURL }}?appearance=dark">Refined · Dark</a></li>
+  </ul>
+  {{ if .page.Site.IsServer }}
+    <h2>Visual study</h2>
+    <p><a href="{{ "study/" | relURL }}">Open the visual refinement study</a></p>
+    <ul class="plain-links item-links">
+      <li><a href="{{ "h1/" | relURL }}?comparison=current">Current card · Light</a></li>
+      <li><a href="{{ "h4/" | relURL }}?comparison=current">Current card · Dark</a></li>
+    </ul>
+  {{ end }}
+  <ul class="gallery-links">
+    <li><a href="{{ "h1/" | relURL }}">H1 · Editorial Card</a><p>Warm ivory, Newsreader, and text navigation.</p></li>
+    <li><a href="{{ "h2/" | relURL }}">H2 · Swiss Personal Minimalism</a><p>Geist, outline icons, and outlined navigation.</p></li>
+    <li><a href="{{ "h3/" | relURL }}">H3 · Scientific Signature</a><p>Sage, a small point study, and filled navigation.</p></li>
+    <li><a href="{{ "h4/" | relURL }}">H4 · Dark Editorial Card</a><p>Newsreader on charcoal with green accents.</p></li>
+  </ul>
+  {{ if .page.Site.IsServer }}
+    <h2 id="preview-settings">Preview settings</h2>
+    <p>Changes apply to H1–H4 in this browser.</p>
+    <div class="preview-settings">
+      <label>Position <select data-setting="position"><option value="">Variant default</option><option value="center">Centered</option><option value="offset">Left offset</option></select></label>
+      <label>Content width <select data-setting="width"><option value="">Variant default</option><option>520</option><option>560</option><option>600</option><option>640</option></select></label>
+      <label>Portrait size <select data-setting="portrait"><option value="">Variant default</option><option>96</option><option>112</option><option>128</option></select></label>
+      <label>Heading <select data-setting="heading"><option value="">Variant default</option><option value="serif">Serif</option><option value="sans">Sans-serif</option></select></label>
+      <label>Professional links <select data-setting="links"><option value="">Variant default</option><option value="icons">Icons</option><option value="text">Text</option></select></label>
+      <label>Navigation <select data-setting="navigation"><option value="">Variant default</option><option value="outline">Outlined</option><option value="filled">Filled</option><option value="plain">Plain text</option></select></label>
+      <label>Appearance <select data-setting="appearance"><option value="">Variant default</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </div>
+  {{ end }}
+</main>

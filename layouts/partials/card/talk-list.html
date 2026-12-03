@@ -1,0 +1,6 @@
+{{ range (where (where .Site.RegularPages "Section" "talk") ".Params.archive_only" "ne" true).ByDate.Reverse }}
+  <article class="paper-entry">
+    <h2><a href="{{ .RelPermalink }}" data-card-link>{{ .Title }}</a></h2>
+    {{ partial "card/talk-metadata.html" . }}
+  </article>
+{{ end }}

@@ -1,0 +1,25 @@
+{{- $record := . -}}
+{{- $links := slice -}}
+{{ with .Params.doi }}{{ $links = $links | append (dict "label" "DOI" "url" (printf "https://doi.org/%s" .)) }}{{ end }}
+{{ with .Resources.GetMatch (printf "%s.pdf" .File.ContentBaseName) }}
+  {{ $links = $links | append (dict "label" "PDF" "url" .RelPermalink) }}
+{{ else }}
+  {{ with .Params.url_pdf }}{{ $links = $links | append (dict "label" "PDF" "url" .) }}{{ end }}
+{{ end }}
+{{ $fields := slice "url_fulltext" "url_preprint" "url_code" "url_dataset" "url_supplement" "url_project" "url_slides" "url_poster" "url_video" "event_url" "url_source" }}
+{{ $labels := slice "Full text" "Preprint" "Code" "Data" "Supplementary material" "Project" "Slides" "Poster" "Recording" "Conference" "Resources" }}
+{{ range $position, $field := $fields }}
+  {{ with index $record.Params $field }}{{ $links = $links | append (dict "label" (index $labels $position) "url" .) }}{{ end }}
+{{ end }}
+{{ range .Params.links }}
+  {{ if and .name .url }}{{ $links = $links | append (dict "label" .name "url" .url) }}{{ end }}
+{{ end }}
+{{ with $links }}
+  <ul class="plain-links item-links">
+    {{ range . }}
+      {{ $url := .url | relURL }}
+      {{ with $record.Resources.GetMatch .url }}{{ $url = .RelPermalink }}{{ end }}
+      <li><a href="{{ $url }}">{{ .label }}</a></li>
+    {{ end }}
+  </ul>
+{{ end }}

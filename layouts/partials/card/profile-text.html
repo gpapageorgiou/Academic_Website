@@ -1,0 +1,2 @@
+{{- $organization := index .profile.Params.organizations 0 -}}
+{{- .text | replaceRE "\\{unit\\}" .profile.Params.unit | replaceRE "\\{organization\\}" $organization.name -}}

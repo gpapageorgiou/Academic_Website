@@ -9,17 +9,35 @@ authors = ["home"]
 superuser = true
 
 # Role/position
-role = 'Biostatistician | Data Scientist'
+role = "Biostatistician & Statistical Leader"
 
 # Organizations/Affiliations
 #   Separate multiple entries with a comma, using the form: `[ {name="Org1", url=""}, {name="Org2", url=""} ]`.
 organizations = [ { name = "GSK", url = "https://www.gsk.com/en-gb/" } ]
 
+unit = "Quantitative Sciences Innovation"
+unit_abbreviation = "QSI"
+homepage_intro = "I work in {unit} at {organization}, at the intersection of statistical methodology, disease modelling and clinical development. My interests lie in developing and applying statistical models and simulation to better understand disease progression, integrate clinical evidence and inform decision-making under uncertainty."
+profile_description = "Biostatistician and statistical leader in {unit} at {organization}, working on statistical methodology, disease modelling and simulation."
+portrait = "avatar.jpg"
+cv_path = "files/Academic_CV.pdf"
+personal_intro = "Outside my scientific work, I have a particular interest in photography, literature and music."
+photography_url = "https://shotstorylong.com/"
+bibliographic_names = ["G. Papageorgiou", "Grigorius Papageorgiou"]
+research_interests = [
+  { title = "Disease progression modelling", description = "Multi-state models, patient trajectories and disease dynamics." },
+  { title = "Joint modelling", description = "Longitudinal biomarkers, survival outcomes and dynamic prediction." },
+  { title = "Clinical development", description = "Treatment-effect evaluation, clinical endpoints and development strategy." },
+  { title = "Simulation and quantitative decision-making", description = "In silico evaluation, uncertainty quantification and evidence integration." },
+  { title = "Statistical methodology", description = "Development of clinically interpretable and computationally efficient methods." },
+  { title = "Scientific computing", description = "Statistical software and reproducible research tools." }
+]
+
 # Short bio (displayed in user profile at end of posts)
-bio = ""
+bio = "Biostatistician and statistical leader working on statistical methodology, disease modelling and simulation."
 
 # Enter email to display Gravatar (if Gravatar enabled in Config)
-email = ""
+email = "greg.x.papageorgiou@gsk.com"
 
 # List (academic) interests or hobbies
 interests = [
@@ -49,7 +67,7 @@ user_groups = ["Researchers", "Visitors"]
 
 [[education.courses]]
   course = "BSc in Statistics & Actuarial Science"
-  institution = "Univeristy of Piraeus"
+  institution = "University of Piraeus"
   year = 2011
 
 # Social/Academic Networking
@@ -57,10 +75,6 @@ user_groups = ["Researchers", "Visitors"]
 #   For an email link, use "fas" icon pack, "envelope" icon, and a link in the
 #   form "mailto:your-email@example.com" or "#contact" for contact widget.
 
-[[social]]
-  icon = "envelope"
-  icon_pack = "fas"
-  link = "mailto:greg.x.papageorgiou@gsk.com"  # For a direct email link, use "mailto:test@example.org".
 
 [[social]]
   icon = "twitter"
@@ -82,27 +96,19 @@ user_groups = ["Researchers", "Visitors"]
   icon_pack = "fab"
   link = "https://www.linkedin.com/in/grigorios-papageorgiou-1b57145a/"
 
-# Link to a PDF of your resume/CV from the About widget.
-# To enable, copy your resume/CV to `static/files/cv.pdf` and uncomment the lines below.
-# [[social]]
-#   icon = "cv"
-#   icon_pack = "ai"
-#   link = "files/cv.pdf"
 
+[[social]]
+  icon = "orcid"
+  icon_pack = "ai"
+  link = "https://orcid.org/0000-0003-2189-7120"
 +++
 
-Currently working as a Statistics Leader at the Statistics and Data Science Innovation Hub at [GSK](https://www.gsk.com/en-gb/). 
+I am a biostatistician and statistical leader in {{< profile-affiliation >}}. My work focuses on developing and applying advanced statistical methodology, disease models and simulation to support clinical development and quantitative decision-making.
 
-Experience in many therapeutic areas, including cardiovascular, metabolic and infectious diseases using a wide range of methods (joint models, dynamic predictions, mixed-models, survival analysis, multi-state models). 
+I am particularly interested in methods that connect longitudinal biomarkers, clinical endpoints, disease progression and survival, and in how integrated models of disease can improve our understanding of treatment effects, inform endpoint interpretation and support clinical development strategy. My recent work has focused on applications of quantitative science in oncology, vaccines and other therapeutic areas.
 
-For the past few years I have also been providing scientific and regulatory advice as a part-time methodological assessor at [CBG-MEB](https://english.cbg-meb.nl/), which is part of the European regulatory medicines network. 
+Before joining GSK, I was a doctoral and postdoctoral researcher in biostatistics at Erasmus University Medical Center, where my research focused on joint modelling of longitudinal and time-to-event data, dynamic prediction and extensions to accommodate intermediate events and complex disease processes.
 
-I am also actively involved with software development and worked closely with Prof. [Dimitris Rizopoulos](https://www.drizopoulos.com) and [Pedro M. Afonso](https://www.pafonso.com/) in the development of R package [JMbayes2](https://drizopoulos.github.io/JMbayes2/).
+My earlier experience also includes statistical research and consultancy across cardiovascular, metabolic and infectious diseases, as well as providing scientific and regulatory advice as a part-time methodological assessor at the Dutch Medicines Evaluation Board (CBG-MEB), part of the European medicines regulatory network.
 
-In the past I worked at the Erasmus University Medical Center as a PhD candidate and later as a post-doctoral researcher. During my years at Erasmus MC, I worked on the development of novel methodology with a focus on joint models for longitudinal & time-to-event data. More specifically, during the course of my PhD at the Department of Biostatistics and the Department of Thorax Surgery at the <span style = 'font-weight: bold'>E</span>rasmus <span style = 'font-weight: bold'>U</span>niversity <span style = 'font-weight: bold'>M</span>edical <span style = 'font-weight: bold'>C</span>enter I worked on the development of joint models that can incorporate intermediate events (such as treatment changes, side-effects etc.) and time-varying treatments during follow-up as well as the development of individualized dynamic prediction tools which are adaptive to future changes regarding the occurrence of intermediate events or/and treatment changes. This work was done under the supervision of Prof. [Dimitris Rizopoulos](https://www.drizopoulos.com), Prof. [Johanna J. M. Takkenberg](https://www.researchgate.net/profile/Johanna_Takkenberg) and Dr. [Mostafa M. Mokhles](https://www.researchgate.net/profile/Mostafa_Mokhles). 
-
-
-
-      
-
-
+I have authored and co-authored methodological and clinical publications and contributed to open-source statistical software, including JMbayes2, JMbayes and rQuote.

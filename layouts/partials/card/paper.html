@@ -1,0 +1,13 @@
+<main id="main" class="reading-frame prose" tabindex="-1">
+  <p class="back-link"><a href="{{ "papers/" | relURL }}" data-card-link>All papers</a></p>
+  <h1>{{ .page.Title }}</h1>
+  {{ partial "card/paper-metadata.html" (dict "paper" .page "showYear" true) }}
+  {{ partial "card/paper-links.html" .page }}
+  {{ with .page.Params.abstract }}
+    <h2>Abstract</h2>
+    <div class="abstract">{{ . | markdownify }}</div>
+  {{ end }}
+  {{ partial "card/paper-citation.html" .page }}
+  {{ partial "card/paper-relations.html" .page }}
+  {{ .page.Content }}
+</main>

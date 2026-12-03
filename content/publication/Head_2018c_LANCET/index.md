@@ -1,9 +1,11 @@
 +++
-title = "Interpretation of results of pooled analysis of individual patient data – Authors' reply"
-date = 2018-09-10T00:00:00
+archive_visible = false
+related_publications = [{ kind = "reply-to", label = "Original pooled analysis", doi = "10.1016/S0140-6736(18)30423-9" }, { kind = "corrected-by", label = "Published correction to the reply", doi = "10.1016/S0140-6736(18)32474-7" }]
+title = "Interpretation of results of pooled analysis of individual patient data – Authors’ reply"
+date = 2018-09-01
 
 # Authors. Comma separated list, e.g. `["Bob Smith", "David Jones"]`.
-authors = ["Stuart J Head", "Grigorios Papageorgiou", "Milan Milojevic", "Prof Gregg W Stone", "Prof Arie Pieter Kappetein"]
+authors = ["Stuart J Head","Grigorios Papageorgiou","Milan Milojevic","Gregg W Stone","A Pieter Kappetein"]
 
 # Publication type.
 # Legend:
@@ -17,7 +19,7 @@ authors = ["Stuart J Head", "Grigorios Papageorgiou", "Milan Milojevic", "Prof G
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *The LANCET*"
+publication = "The Lancet"
 publication_short = ""
 
 # Abstract.
@@ -64,6 +66,12 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+publication_year = 2018
+volume = "392"
+issue = "10150"
+pages = "818"
+publication_kind = "Authors’ reply"
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"

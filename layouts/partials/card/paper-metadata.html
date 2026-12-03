@@ -1,0 +1,8 @@
+{{- $paper := .paper -}}
+{{- $year := $paper.Params.publication_year | default ($paper.Date.Format "2006") -}}
+{{ partial "card/paper-authors.html" . }}
+<p class="paper-metadata">
+  {{ with $paper.Params.publication }}<em>{{ . | markdownify | plainify | replaceRE "^In " "" }}</em>{{ end }}
+  {{ if .showYear }}<time datetime="{{ $paper.Params.publication_date | default $year }}">{{ $year }}</time>{{ end }}
+  {{ with $paper.Params.publication_kind }}<span>{{ . }}</span>{{ end }}
+</p>

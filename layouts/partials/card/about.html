@@ -1,0 +1,29 @@
+<main id="main" class="reading-frame prose about-page" tabindex="-1">
+  {{ $profile := .page.Site.GetPage "/author/home" }}
+  <h1>{{ .page.Title }}</h1>
+  <div class="about-biography">
+    {{ with ($profile.Resources.ByType "image").GetMatch $profile.Params.portrait }}
+      <div class="about-portrait">
+        {{ partial "card/profile-portrait.html" (dict "image" . "alt" (printf "Portrait of %s" $profile.Params.name)) }}
+      </div>
+    {{ end }}
+    {{ $profile.Content }}
+  </div>
+  <section class="research-interests" aria-labelledby="research-interests">
+    <h2 id="research-interests">Research interests</h2>
+    <dl class="research-interest-list">
+      {{ range $profile.Params.research_interests }}
+        <div>
+          <dt>{{ .title }}</dt>
+          <dd>{{ .description }}</dd>
+        </div>
+      {{ end }}
+    </dl>
+  </section>
+  <h2>Education</h2>
+  <ul class="education">
+    {{ range sort $profile.Params.education.courses "year" "desc" }}
+      <li><time datetime="{{ .year }}">{{ .year }}</time><div><strong>{{ .course }}</strong><span>{{ .institution }}</span></div></li>
+    {{ end }}
+  </ul>
+</main>

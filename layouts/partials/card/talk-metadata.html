@@ -1,0 +1,7 @@
+{{- $year := .Params.presentation_year | default (.Date.Format "2006") -}}
+<p class="paper-metadata">
+  {{ with .Params.event }}<span>{{ . }}</span>{{ end }}
+  {{ with .Params.presentation_date }}<time datetime="{{ . }}">{{ (time .).Format "2 January 2006" }}</time>{{ else }}<time datetime="{{ $year }}">{{ $year }}</time>{{ end }}
+  {{ with .Params.location }}<span>{{ . }}</span>{{ end }}
+  {{ with .Params.presentation_type }}<span>{{ . }}</span>{{ end }}
+</p>

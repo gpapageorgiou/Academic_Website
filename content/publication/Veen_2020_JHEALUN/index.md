@@ -1,4 +1,6 @@
 +++
+archive_visible = false
+related_publications = [{ kind = "related-article", label = "Subsequent journal article", doi = "10.1007/s11684-022-0967-5" }]
 title = "The Clinical Impact and Long-Term Outcome of Tricuspid Regurgitation in Patients with Orthotopic Heart Transplantation"
 date = 2020-04-10T00:00:00
 
@@ -17,7 +19,7 @@ authors = ["K. Veen", "G. Papageorgiou", "C. Zijderhand", "J. Brugts", "M. Mokhl
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *Annals of Physical and Rehabilitation Medicine*"
+publication = "The Journal of Heart and Lung Transplantation"
 publication_short = ""
 
 # Abstract.
@@ -64,6 +66,9 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+publication_year = 2020
+publication_kind = "Conference abstract"
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"

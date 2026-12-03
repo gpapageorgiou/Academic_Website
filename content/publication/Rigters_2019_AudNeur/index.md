@@ -1,9 +1,9 @@
 +++
-title = "Progression of Hearing Loss in the Aging Population: Repeated Auditory Measurements in the Rotterdam Study"
-date = 2019-01-10T00:00:00
+title = "Progression of hearing loss in the aging population: Repeated auditory measurements in the Rotterdam study"
+date = 2019-01-01
 
 # Authors. Comma separated list, e.g. `["Bob Smith", "David Jones"]`.
-authors = ["Rigters S.C.", "van der Schroeff", "Papageorgiou G.", "Baatenburg de Jong R.J.", "Goedegebure A"]
+authors = ["Stephanie C. Rigters","Marc P. Van Der Schroeff","Grigorios Papageorgiou","Robert J. Baatenburg De Jong","André Goedegebure"]
 
 # Publication type.
 # Legend:
@@ -17,14 +17,14 @@ authors = ["Rigters S.C.", "van der Schroeff", "Papageorgiou G.", "Baatenburg de
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *Audiology and Neurotology*"
+publication = "Audiology and Neurotology"
 publication_short = ""
 
 # Abstract.
 abstract = "We quantified changes in the auditory acuity of 675 aging adults (mean age 71.1 years, 52.0% female, mean follow-up 4.4 years ± 0.2) of an ongoing cohort study with a pure-tone audiogram and a speech-in-noise test. Generalized estimating equation models were used to study the association between hearing loss and the progression with age, sex, education, cognition, BMI, blood pressure, having type 2 diabetes mellitus, cholesterol ratio, smoking and alcohol consumption. The mean progression of hearing loss was 0.29 and 1.35 dB/year (low and high frequencies). Progression of hearing loss was associated with baseline hearing thresholds. Besides, the presence of type 2 diabetes, smoking, age, sex and time were associated with worse hearing at baseline, but there was no statistical evidence that the tested determinants were associated with progression of hearing loss. This finding indicates that the 4-year progression of hearing loss in older adults in this study is not influenced by the measured determinants. More research with multiple follow-up rounds is desired."
 
 # Summary. An optional shortened abstract.
-summary = ""
+summary = "A longitudinal Rotterdam Study analysis used audiograms and speech-in-noise tests to examine changes in hearing among older adults."
 
 # Digital Object Identifier (DOI)
 doi = "10.1159/000492203"
@@ -45,7 +45,7 @@ tags = []
 projects = []
 
 # Links (optional).
-url_pdf = "https://onlinelibrary.wiley.com/doi/epdf/10.1111/jocs.14386"
+url_pdf = ""
 url_preprint = ""
 url_code = ""
 url_dataset = ""
@@ -64,6 +64,12 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+publication_year = 2019
+volume = "23"
+issue = "5"
+pages = "290–297"
+research_category = "clinical"
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"

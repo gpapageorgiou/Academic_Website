@@ -1,0 +1,17 @@
+:root[data-card-review][data-review-palette="ivory"]:not([data-card-appearance="dark"]) {
+  --canvas: #f8f6f0;
+  --muted: #686b61;
+  --nav-surface: #edeae1;
+  --rule: #dad6cb;
+}
+.graphic-preview-filters { position: absolute; }
+[data-review-graphic="off"] .homepage-graphic { display: none; }
+[data-review-graphic="mild"]:not([data-card-appearance="dark"]) .homepage-graphic {
+  filter: url(#graphic-mild-opacity);
+}
+[data-review-graphic="stronger"]:not([data-card-appearance="dark"]) .homepage-graphic {
+  filter: url(#graphic-stronger-opacity);
+}
+@media (min-width: 641px) {
+  [data-review-portrait="large"] .about-portrait { width: 194px; }
+}

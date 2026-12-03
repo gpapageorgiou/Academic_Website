@@ -1,9 +1,9 @@
 +++
 title = "Stroke Rates Following Surgical Versus Percutaneous Coronary Revascularization"
-date = 2018-07-10T00:00:00
+date = 2018-07-01
 
 # Authors. Comma separated list, e.g. `["Bob Smith", "David Jones"]`.
-authors = ["Stuart J Head", "Milan Milojevic", "Joost Daemen", "Jung-Min Ahn", "Prof Eric Boersma", "Evald H Christiansen", "Prof Michael J Domanski", "Prof Michael E Farkouh", "Prof Marcus Flather", "Valentin Fuster", "Prof Mark A Hlatky", "Niels R Holm", "Whady A Hueb", "Masoor Kamalesh", "Young-Hak Kim", "Timo Mäkikallio", "Prof Friedrich W Mohr", "Grigorios Papageorgiou", "Seung-Jung Park", "Alfredo E Rodriguez", "Joseph F Sabik 3rd", "Rodney H Stables", "Prof Gregg W Stone", "Prof Patrick W Serruys", "Prof Arie Pieter Kappetein"]
+authors = ["Stuart J. Head","Milan Milojevic","Joost Daemen","Jung-Min Ahn","Eric Boersma","Evald H. Christiansen","Michael J. Domanski","Michael E. Farkouh","Marcus Flather","Valentin Fuster","Mark A. Hlatky","Niels R. Holm","Whady A. Hueb","Masoor Kamalesh","Young-Hak Kim","Timo Mäkikallio","Friedrich W. Mohr","Grigorios Papageorgiou","Seung-Jung Park","Alfredo E. Rodriguez","Joseph F. Sabik","Rodney H. Stables","Gregg W. Stone","Patrick W. Serruys","A. Pieter Kappetein"]
 
 # Publication type.
 # Legend:
@@ -17,7 +17,7 @@ authors = ["Stuart J Head", "Milan Milojevic", "Joost Daemen", "Jung-Min Ahn", "
 publication_types = ["2"]
 
 # Publication name and optional abbreviated version.
-publication = "In *Joural of the American College of Cardiology*"
+publication = "Journal of the American College of Cardiology"
 publication_short = "JACC"
 
 # Abstract.
@@ -64,6 +64,12 @@ math = true
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
+publication_year = 2018
+volume = "72"
+issue = "4"
+pages = "386–398"
+research_category = "clinical"
+
 [image]
   # Caption (optional)
   #caption = "Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)"

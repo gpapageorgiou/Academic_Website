@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light;
+  color: #272923;
+  background: #e7e5df;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+body { margin: 0; }
+h1 { margin: 0; font-size: 1.3rem; }
+p { margin: 0.3rem 0 0.9rem; color: #55574f; }
+
+.study-panel {
+  padding: 1rem 1.25rem;
+  background: #f9f8f4;
+  border-bottom: 1px solid #d3cec2;
+}
+
+.study-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.study-controls label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.study-controls select {
+  max-width: 100%;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid #c9c7bc;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.study-stage {
+  display: flex;
+  padding: 0.75rem;
+  overflow: auto;
+}
+
+.study-stage iframe {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: max(640px, 76vh);
+  margin-inline: auto;
+  border: 0;
+  background: #f5f2eb;
+}
