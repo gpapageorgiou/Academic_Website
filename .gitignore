@@ -11,6 +11,7 @@ inst/doc
 /public
 /output/
 /tmp/
+/cv-source/
 /resources/_gen/
 /.hugo_build.lock
 /.netlify/
