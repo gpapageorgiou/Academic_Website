@@ -68,6 +68,7 @@ publication_year = 2020
 volume = "159"
 issue = "4"
 pages = "1508–1516.e1"
+shared_first_authors = ["Grigorios Papageorgiou"]
 research_category = "clinical"
 
 [image]

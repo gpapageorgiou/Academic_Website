@@ -1,13 +1,11 @@
 <nav class="site-navigation" aria-label="Primary">
-  {{ $profile := .page.Site.GetPage "/author/home" }}
   <ul class="plain-links navigation-items">
     {{ $nav := .nav }}
-    {{ range (slice (dict "key" "papers" "label" "Papers") (dict "key" "software" "label" "Software") (dict "key" "talks" "label" "Talks") (dict "key" "about" "label" "About")) }}
+    {{ range (slice (dict "key" "papers" "label" "Papers") (dict "key" "software" "label" "Software") (dict "key" "talks" "label" "Talks") (dict "key" "about" "label" "About") (dict "key" "cv" "label" "CV")) }}
       {{ $route := printf "%s/" .key }}
       {{ if eq .key "talks" }}{{ $route = "talk/" }}{{ end }}
       <li><a href="{{ $route | relURL }}" data-card-link{{ if eq $nav .key }} aria-current="true"{{ end }}>{{ .label }}</a></li>
     {{ end }}
-    <li><a href="{{ $profile.Params.cv_path | relURL }}" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV{{ if .page.Site.IsServer }}<span class="cv-preview-indicator" aria-hidden="true" hidden>↗</span>{{ end }}</a></li>
   </ul>
   <button class="appearance-switch" type="button" hidden>
     <span class="appearance-label">Light mode</span>

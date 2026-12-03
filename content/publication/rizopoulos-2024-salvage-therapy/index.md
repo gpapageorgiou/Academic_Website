@@ -1,6 +1,7 @@
 +++
 title = "Using joint models for longitudinal and time-to-event data to investigate the causal effect of salvage therapy after prostatectomy"
 authors = ["Dimitris Rizopoulos","Jeremy MG Taylor","Grigorios Papageorgiou","Todd M Morgan"]
+research_category = "methodology"
 doi = "10.1177/09622802241239003"
 publication = "Statistical Methods in Medical Research"
 publication_year = 2024

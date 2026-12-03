@@ -2,11 +2,27 @@
 <main id="main" class="profile-card">
   <div class="portrait-row">
     {{ with ($profile.Resources.ByType "image").GetMatch $profile.Params.portrait }}
-      {{ $portrait := .Fill "384x384 Center" }}
-      <img class="portrait" src="{{ $portrait.RelPermalink }}" width="384" height="384" alt="{{ $profile.Params.name }}" fetchpriority="high">
+      {{ if eq $.theme "review" }}
+        {{ partial "card/profile-portrait.html" (dict "image" . "alt" $profile.Params.name "class" "home-portrait" "priority" true) }}
+      {{ else }}
+        {{ $portrait := .Fill "384x384 Center" }}
+        <img class="portrait" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="{{ $profile.Params.name }}" fetchpriority="high">
+      {{ end }}
     {{ end }}
     {{ if eq .theme "h3" }}
-      <img class="signature" src="{{ "card/signature.svg" | relURL }}" width="144" height="112" alt="">
+      <img class="signature" src="{{ (resources.Get "card/preview/signature.svg").RelPermalink }}" width="144" height="112" alt="">
+    {{ end }}
+    {{ if eq .theme "review" }}
+      {{ with $profile.Resources.GetMatch "folded-surface.svg" }}
+        <img class="homepage-graphic" src="{{ .RelPermalink }}" width="540" height="400" alt="">
+      {{ end }}
+      <svg class="homepage-graphic-filter" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="homepage-graphic-alpha" color-interpolation-filters="sRGB">
+            <feComponentTransfer><feFuncA type="linear" slope="1.32"/></feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
     {{ end }}
   </div>
   <div class="identity">

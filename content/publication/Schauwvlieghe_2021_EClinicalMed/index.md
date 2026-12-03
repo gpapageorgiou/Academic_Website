@@ -28,6 +28,7 @@ abstract = "<br><b>Background</b><br> Induction chemotherapy for acute myeloid l
 summary = ""
 
 # Digital Object Identifier (DOI)
+research_category = "clinical"
 doi = "10.1016/j.eclinm.2021.100855"
 
 # Is this a featured publication? (true/false)

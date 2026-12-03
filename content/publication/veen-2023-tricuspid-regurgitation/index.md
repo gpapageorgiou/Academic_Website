@@ -10,6 +10,7 @@ issue = "3"
 pages = "527–533"
 publication_date = "2023-03-31"
 summary = ""
+shared_first_authors = ["Grigorios Papageorgiou"]
 research_category = "clinical"
 date = 2023-03-31
 links = [{ name = "Earlier conference abstract", url = "/publication/veen_2020_jhealun/" }]

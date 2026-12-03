@@ -1,6 +1,7 @@
 +++
 title = "Male-Female Differences in Ascending Aortic Aneurysm Surgery: 25-Year Single Center Results"
 authors = ["Kelly R. Voigt","Arjen L. Gökalp","Grigorios Papageorgiou","Ad J.J.C. Bogers","Johanna J.M. Takkenberg","Mostafa M. Mokhles","Jos A. Bekkers"]
+research_category = "clinical"
 doi = "10.1053/j.semtcvs.2022.01.002"
 publication = "Seminars in Thoracic and Cardiovascular Surgery"
 publication_year = 2023

@@ -2,7 +2,7 @@
 
 ## About
 
-The local review opens with the upper-right portrait and editorial research themes. The comparison gallery also offers the compact left-hand profile and the single-column interests list. The four combinations can be previewed independently. The repeated final biography paragraph was removed. The three Education records and their layout were retained.
+About opens with the upper-right portrait and a single-column Research interests list. Use `?portrait=profile` to compare the compact profile. The repeated final biography paragraph was removed. The three Education records and their layout were retained.
 
 ## Archive decisions
 
@@ -18,6 +18,14 @@ The Papers archive now displays 33 entries from the 38 CV-indexed records. The s
 | Veen et al., *The Clinical Impact and Long-Term Outcome of Tricuspid Regurgitation in Patients with Orthotopic Heart Transplantation* (2020) | Remains outside the list. This CV-external conference abstract and the 2023 journal article have different DOIs and reciprocal links. Review whether to surface the abstract more prominently. |
 
 No duplicate DOI records or separately listed superseded preprints were consolidated. The conference abstract is linked to the related article and retained as its own record. The EPISODE study protocol remains in the archive as a substantive study design publication. The three commentary and letter decisions, plus the abstract's visibility, are available for review.
+
+## Papers filter preview
+
+The archive review retained the 33 eligible entries. The five CV-indexed corrections, replies, commentaries and letters remain outside the list, along with the additional conference abstract. The EPISODE protocol stays in the archive.
+
+The Papers archive uses text links to pre-rendered filter pages and offers All papers (33), First-author papers (6), Methodology (5), and Clinical and applied research (28). Methodology covers papers whose primary contribution is statistical methodology, including the 2024 causal joint-model paper. The Huizing clinical prediction model and the clinical microsimulation studies are classified by their applied research question. [Causal joint-model article](https://journals.sagepub.com/doi/10.1177/09622802241239003)
+
+Four studies list Grigorios first. Two additional studies credit shared first authorship in the published author notes. [Romeo et al. (2020)](https://www.jtcvs.org/article/S0022522319318665/pdf) Â· [Veen et al. (2023)](https://link.springer.com/article/10.1007/s11684-022-0967-5)
 
 ## Authorship and citations
 

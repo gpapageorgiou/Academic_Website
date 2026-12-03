@@ -1,34 +1,24 @@
 <main id="main" class="reading-frame prose about-page" tabindex="-1">
   {{ $profile := .page.Site.GetPage "/author/home" }}
   <h1>{{ .page.Title }}</h1>
-  <div class="about-biography" data-about-biography>
+  <div class="about-biography">
     {{ with ($profile.Resources.ByType "image").GetMatch $profile.Params.portrait }}
-      {{ $portrait := .Fill "352x440 Center" }}
       <div class="about-portrait">
-        <img src="{{ $portrait.RelPermalink }}" width="352" height="440" alt="Portrait of {{ $profile.Params.name }}">
-        {{ if $.page.Site.IsServer }}
-          <div class="about-portrait-profile">
-            <strong>{{ $profile.Params.name }}</strong>
-            <span>{{ $profile.Params.role }}</span>
-            <span>{{ partial "card/profile-text.html" (dict "profile" $profile "text" "{unit} at {organization}") }}</span>
-          </div>
-        {{ end }}
+        {{ partial "card/profile-portrait.html" (dict "image" . "alt" (printf "Portrait of %s" $profile.Params.name)) }}
       </div>
     {{ end }}
     {{ $profile.Content }}
   </div>
   <section class="research-interests" aria-labelledby="research-interests">
     <h2 id="research-interests">Research interests</h2>
-    <dl class="research-themes">
-      {{ range $profile.Params.research_themes }}
-        <div><dt>{{ .title }}</dt><dd>{{ .description }}</dd></div>
+    <dl class="research-interest-list">
+      {{ range $profile.Params.research_interests }}
+        <div>
+          <dt>{{ .title }}</dt>
+          <dd>{{ .description }}</dd>
+        </div>
       {{ end }}
     </dl>
-    {{ if .page.Site.IsServer }}
-      <ul class="research-interest-list" hidden>
-        {{ range $profile.Params.research_interests }}<li>{{ . }}</li>{{ end }}
-      </ul>
-    {{ end }}
   </section>
   <h2>Education</h2>
   <ul class="education">
@@ -36,11 +26,4 @@
       <li><time datetime="{{ .year }}">{{ .year }}</time><div><strong>{{ .course }}</strong><span>{{ .institution }}</span></div></li>
     {{ end }}
   </ul>
-  {{ if .page.Site.IsServer }}
-    <section data-preview-option="personal" hidden>
-      <h2>Beyond science</h2>
-      {{ with $profile.Params.personal_intro }}<p>{{ . }}</p>{{ end }}
-      {{ with $profile.Params.photography_url }}<p><a href="{{ . }}">Photography portfolio</a></p>{{ end }}
-    </section>
-  {{ end }}
 </main>

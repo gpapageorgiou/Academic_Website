@@ -23,10 +23,18 @@ event = "40th ISCB"
 event_url = "https://iscb.international/iscb-annual-conference/"
 
 # Abstract. What's your talk about?
-abstract = ""
+abstract = '''
+This work is motivated by a study at the Erasmus University Medical Center in the Netherlands on patients who received a Left Ventricular Assist Device (LVAD) after heart failure. These patients may experience multiple and potentially successive complications during follow-up, such as thrombosis and embolism which may increase their risk of dying. To reduce these risks, treating physicians follow these patients closely and collect repeated marker measurements for their liver and kidney function, both before and after LVAD intervention. Their primary research goals are to understand better how these biomarkers are associated with the risk of each complication and how LVAD intervention changes the dynamics between these associations, to better guide their decision making with respect to LVAD intervention.
+
+In this context, the joint modeling framework is a popular choice in addressing such objectives. However, while there has been a lot of work towards extensions of the classic joint modeling framework, such as multivariate joint models, joint models for a longitudinal outcome and a multi-state process and Bayesian shrinkage selection for the association structure in joint models, a unified approach allowing for all these features simultaneously has yet to be studied. Furthermore, investigating the performance of Bayesian shrinkage methods in terms of feature selection in highly correlated settings has not received a lot of attention.
+
+We therefore propose a flexible multivariate joint model for longitudinal and multi-state processes that includes LVAD intervention as a time-varying covariate in both the multivariate longitudinal and multi-state sub-models. We further allow for different association structures between the longitudinal marker and the transition-specific intensities, while allowing for baseline characteristics' effects to differ for each transition. To determine the most appropriate functional forms we use informative global-local shrinkage priors on the regression coefficients that correspond to the covariates of the transition-specific intensities.
+
+The results suggest that the use of the global-local shrinkage priors improves the estimation and identification of association parameters and functional forms respectively, in highly correlated settings and especially for transitions with low event rates.
+'''
 
 # Summary. An optional shortened abstract.
-summary = "Joint model for <b>multiple longitudinal</b> outcomes, <b>multiple events</b>, with the occurrence of <b>intermediate events</b> and <b>Bayesian shrinkage</b>."
+summary = "Joint model for **multiple longitudinal** outcomes, **multiple events**, with the occurrence of **intermediate events** and **Bayesian shrinkage**."
 
 # Is this a featured talk? (true/false)
 featured = false
@@ -72,11 +80,3 @@ math = true
   # Options: Smart, Center, TopLeft, Top, TopRight, Left, Right, BottomLeft, Bottom, BottomRight
   focal_point = "Right"
 +++
-
-This work is motivated by a study at the Erasmus University Medical Center in the Netherlands on patients who received a Left Ventricular Assist Device (LVAD) after heart failure. These patients may experience multiple and potentially successive complications during follow-up, such as thrombosis and embolism which may increase their risk of dying. To reduce these risks, treating physicians follow these patients closely and collect repeated marker measurements for their liver and kidney function, both before and after LVAD intervention. Their primary research goals are to understand better how these biomarkers are associated with the risk of each complication and how LVAD intervention changes the dynamics between these associations, to better guide their decision making with respect to LVAD intervention. 
-
-In this context, the joint modeling framework is a popular choice in addressing such objectives. However, while there has been a lot of work towards extensions of the classic joint modeling framework, such as multivariate joint models, joint models for a longitudinal outcome and a multi-state process and Bayesian shrinkage selection for the association structure in joint models, a unified approach allowing for all these features simultaneously has yet to be studied. Furthermore, investigating the performance of Bayesian shrinkage methods in terms of feature selection in highly correlated settings has not received a lot of attention. 
-
-We therefore propose a flexible multivariate joint model for longitudinal and multi-state processes that includes LVAD intervention as a time-varying covariate in both the multivariate longitudinal and multi-state sub-models. We further allow for different association structures between the longitudinal marker and the transition-specific intensities, while allowing for baseline characteristics' effects to differ for each transition. To determine the most appropriate functional forms we use informative global-local shrinkage priors on the regression coefficients that correspond to the covariates of the transition-specific intensities. 
-
-The results suggest that the use of the global-local shrinkage priors improves the estimation and identification of association parameters and functional forms respectively, in highly correlated settings and especially for transitions with low event rates.

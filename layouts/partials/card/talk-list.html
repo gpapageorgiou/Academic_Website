@@ -2,7 +2,5 @@
   <article class="paper-entry">
     <h2><a href="{{ .RelPermalink }}" data-card-link>{{ .Title }}</a></h2>
     {{ partial "card/talk-metadata.html" . }}
-    {{ with .Params.summary }}<p class="paper-description">{{ . }}</p>{{ end }}
-    {{ partial "card/paper-links.html" . }}
   </article>
 {{ end }}

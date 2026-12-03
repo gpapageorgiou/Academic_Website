@@ -28,6 +28,7 @@ abstract = "In a randomized clinical trial of 86 hospitalized COVID-19 patients 
 summary = ""
 
 # Digital Object Identifier (DOI)
+research_category = "clinical"
 doi = "10.1038/s41467-021-23469-2"
 
 # Is this a featured publication? (true/false)

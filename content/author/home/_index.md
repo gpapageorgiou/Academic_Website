@@ -17,7 +17,7 @@ organizations = [ { name = "GSK", url = "https://www.gsk.com/en-gb/" } ]
 
 unit = "Quantitative Sciences Innovation"
 unit_abbreviation = "QSI"
-homepage_intro = "I work in {unit} at {organization}, at the intersection of statistical methodology, disease modelling and clinical development. My interests lie in developing and applying statistical models and simulation to better understand disease progression, connect clinical evidence and inform decision-making under uncertainty."
+homepage_intro = "I work in {unit} at {organization}, at the intersection of statistical methodology, disease modelling and clinical development. My interests lie in developing and applying statistical models and simulation to better understand disease progression, integrate clinical evidence and inform decision-making under uncertainty."
 profile_description = "Biostatistician and statistical leader in {unit} at {organization}, working on statistical methodology, disease modelling and simulation."
 portrait = "avatar.jpg"
 cv_path = "files/Academic_CV.pdf"
@@ -25,19 +25,12 @@ personal_intro = "Outside my scientific work, I have a particular interest in ph
 photography_url = "https://shotstorylong.com/"
 bibliographic_names = ["G. Papageorgiou", "Grigorius Papageorgiou"]
 research_interests = [
-  "Disease progression and multi-state modelling",
-  "Joint modelling of longitudinal and survival data",
-  "Dynamic prediction and integrated disease models",
-  "Clinical development and quantitative decision-making",
-  "Simulation and uncertainty quantification",
-  "Scientific computing and statistical software"
-]
-research_themes = [
-  { title = "Disease modelling", description = "Disease progression, multi-state models and patient trajectories." },
-  { title = "Statistical methodology", description = "Joint modelling, longitudinal data and survival analysis." },
-  { title = "Quantitative decision-making", description = "Clinical development, endpoint evaluation and treatment effects." },
-  { title = "Simulation and uncertainty", description = "Predictive modelling, simulation and uncertainty quantification." },
-  { title = "Scientific computing", description = "Statistical software and computational methods." }
+  { title = "Disease progression modelling", description = "Multi-state models, patient trajectories and disease dynamics." },
+  { title = "Joint modelling", description = "Longitudinal biomarkers, survival outcomes and dynamic prediction." },
+  { title = "Clinical development", description = "Treatment-effect evaluation, clinical endpoints and development strategy." },
+  { title = "Simulation and quantitative decision-making", description = "In silico evaluation, uncertainty quantification and evidence integration." },
+  { title = "Statistical methodology", description = "Development of clinically interpretable and computationally efficient methods." },
+  { title = "Scientific computing", description = "Statistical software and reproducible research tools." }
 ]
 
 # Short bio (displayed in user profile at end of posts)
