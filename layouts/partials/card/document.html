@@ -22,7 +22,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ $description }}">
   <title>{{ $title }}</title>
-  <link rel="icon" href="{{ "card/favicon.svg" | relURL }}" type="image/svg+xml">
+  {{ partial "card/favicon.html" . }}
   <link rel="canonical" href="{{ $canonical }}">
   {{ if or .page.Params.paper_filter (eq .view "not-found") }}<meta name="robots" content="noindex,follow">{{ end }}
   <meta property="og:title" content="{{ $title }}">

@@ -1,0 +1,24 @@
+{{- $variant := . -}}
+{{- $baselineDark := resources.Get "card/preview/identity/home/a-dark.svg" -}}
+<style>
+  [data-card-review] .homepage-graphic[data-artwork] { filter: none; }
+  [data-card-review]:not([data-card-appearance="dark"]) .homepage-graphic-dark,
+  [data-card-review][data-card-appearance="dark"] .homepage-graphic-light { display: none; }
+  {{ if ne $variant "a" }}
+  @media (min-width: 700px) {
+    [data-card-review] .homepage-graphic[data-artwork] {
+      width: min({{ if eq $variant "b" }}42.5%{{ else }}53%{{ end }}, max(0px, calc(100% - var(--review-portrait-width) - 1.25rem)));
+    }
+  }
+  {{ end }}
+</style>
+{{ range slice "light" "dark" }}
+  {{- $theme := . -}}
+  <picture>
+    {{ if ne $variant "a" }}
+      {{- $file := resources.Get (printf "card/preview/identity/home/%s-%s.svg" $variant $theme) -}}
+      <source media="(min-width: 700px)" srcset="{{ $file.RelPermalink }}" width="{{ if eq $variant "b" }}835{{ else }}1041{{ end }}" height="400">
+    {{ end }}
+    <img class="homepage-graphic homepage-graphic-{{ $theme }}" data-artwork src="{{ if eq $theme "dark" }}{{ $baselineDark.RelPermalink }}{{ else }}{{ (resources.Get "card/preview/identity/home/a-light.svg").RelPermalink }}{{ end }}" width="540" height="400" alt="">
+  </picture>
+{{ end }}
