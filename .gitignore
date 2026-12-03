@@ -9,4 +9,20 @@ src/*.so
 src/*.dll
 inst/doc
 /public
+/output/
+/tmp/
+/resources/_gen/
+/.hugo_build.lock
+/.netlify/
+/WEBSITE-HANDOFF.md
+/docs/design-references/
+
+# Local environment and filesystem metadata
+.env
+.env.*
+!.env.example
+!.env.sample
+.Renviron
+.DS_Store
+Thumbs.db
 website.Rproj
