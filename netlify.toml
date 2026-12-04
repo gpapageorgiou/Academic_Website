@@ -3,13 +3,12 @@ publish = "public"
 command = "hugo"
 
 [context.production.environment]
-HUGO_VERSION = "0.56.3"
+HUGO_VERSION = "0.171.0"
 HUGO_ENV = "production"
-# Hugo 0.56.3 can panic while reading Git history in the Netlify checkout.
 HUGO_ENABLEGITINFO = "false"
 
 [context.branch-deploy.environment]
-HUGO_VERSION = "0.56.3"
+HUGO_VERSION = "0.171.0"
 
 [context.deploy-preview.environment]
-HUGO_VERSION = "0.56.3"
+HUGO_VERSION = "0.171.0"

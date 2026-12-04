@@ -1,7 +1,7 @@
 <main id="main" class="reading-frame listing" tabindex="-1">
   <header class="page-heading"><h1>{{ .page.Title }}</h1></header>
-  {{ if .page.Site.IsServer }}{{ with .page.Params.preview_intro }}<p data-preview-option="softwareIntro" hidden>{{ . }}</p>{{ end }}{{ end }}
-  {{ range sort .page.Site.Data.software "weight" "asc" }}
+  {{ if hugo.IsServer }}{{ with .page.Params.preview_intro }}<p data-preview-option="softwareIntro" hidden>{{ . }}</p>{{ end }}{{ end }}
+  {{ range sort hugo.Data.software "weight" "asc" }}
     <article class="paper-entry">
       <h2>{{ .name }}</h2>
       {{ with .description }}<p class="paper-description">{{ . }}</p>{{ end }}

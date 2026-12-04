@@ -11,7 +11,7 @@
     <li><a href="{{ "refined/" | relURL }}?appearance=light">Refined · Light</a></li>
     <li><a href="{{ "refined/" | relURL }}?appearance=dark">Refined · Dark</a></li>
   </ul>
-  {{ if .page.Site.IsServer }}
+  {{ if hugo.IsServer }}
     <h2>Visual study</h2>
     <p><a href="{{ "study/" | relURL }}">Open the visual refinement study</a></p>
     <ul class="plain-links item-links">
@@ -25,7 +25,7 @@
     <li><a href="{{ "h3/" | relURL }}">H3 · Scientific Signature</a><p>Sage, a small point study, and filled navigation.</p></li>
     <li><a href="{{ "h4/" | relURL }}">H4 · Dark Editorial Card</a><p>Newsreader on charcoal with green accents.</p></li>
   </ul>
-  {{ if .page.Site.IsServer }}
+  {{ if hugo.IsServer }}
     <h2 id="preview-settings">Preview settings</h2>
     <p>Changes apply to H1–H4 in this browser.</p>
     <div class="preview-settings">

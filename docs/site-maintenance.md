@@ -1,6 +1,6 @@
 # Website maintenance
 
-The public site is generated with Hugo and hosted on Netlify. Hugo 0.56.3 is pinned in `netlify.toml` and `.Rprofile`. Publications and talks use the existing Hugo page-bundle structure, so replacing content does not require editing a template.
+The public site is generated with Hugo and hosted on Netlify. Hugo 0.171.0 is pinned in `netlify.toml` and `.Rprofile`. Publications and talks use Hugo page bundles, so replacing content does not require editing a template.
 
 ## File locations
 
