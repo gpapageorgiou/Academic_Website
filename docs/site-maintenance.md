@@ -1,6 +1,6 @@
 # Website maintenance
 
-The public site is generated with Hugo and hosted on Netlify. Hugo 0.56.3 is pinned in `netlify.toml` and `.Rprofile`. Publications and talks use the existing Hugo page-bundle structure, so replacing content does not require editing a template.
+The public site is generated with Hugo and hosted on Netlify. Hugo 0.171.0 is pinned in `netlify.toml` and `.Rprofile`. Publications and talks use Hugo page bundles, so replacing content does not require editing a template.
 
 ## File locations
 
@@ -42,6 +42,8 @@ url_pdf = "paper.pdf"
 Omit unavailable fields, including DOI, PDF, and summary. `date` is the sorting key. When only the publication year or month is known, use the first day of that period for sorting and omit `publication_date`. The archive displays the publication year. Optional fields include `volume`, `issue`, `pages`, `publication_kind`, `url_fulltext`, `url_code`, `url_dataset`, `url_supplement`, and `links` for named resources. Put local PDFs and related files in the same bundle. A local file name can be used as its link. Keep established bundle names to preserve URLs.
 
 The archive filter pages live under `content/papers-*.md`. The filters read `research_category` and the full, ordered `authors` array. Use `methodology` for statistical methods, primers and methods reviews, and `clinical` for clinical and applied studies. Leave a category unset until reviewed. Use `shared_first_authors` for additional lead authors only when the publication explicitly credits equal first contribution. Match their names exactly to the authors array and record the source in the review notes.
+
+Hugo generates `/authors/`, `/categories/`, `/tags/`, and `/publication_types/` from content metadata. These archives and their paginated pages use the shared site layout. Keep published author URLs working when changing author metadata. The Netlify redirects in `static/_redirects` cover three author terms and their RSS feeds whose URLs changed with the Hugo upgrade.
 
 ## Add a presentation
 
@@ -88,6 +90,7 @@ Replace `static/files/Academic_CV.pdf` at the same path. The shared navigation o
 
 - Run `hugo server` from the checkout for the release layout. Run `hugo server --buildDrafts` and open /prototypes/ for the previous design studies and optional production-review comparisons.
 - Run `hugo --environment production` to generate the site in `public/` with the public canonical URLs. The draft comparison pages and development controls are excluded from the generated production pages.
+- Run `hugo version` to confirm the installed version matches the Netlify pin. The site uses Goldmark with inline HTML enabled to preserve formatting in older abstracts. Check redirect responses on a Netlify deploy preview because the local Hugo server does not apply Netlify redirect rules.
 - The theme initializes from the device setting, remembers an explicit choice in browser storage, and changes only color tokens. Geist is served locally for the release layout. Its license and font live in `static/card/fonts/`.
 
 After approval, merge the review branch into `master` and push `master` to GitHub. Netlify builds it using the pinned Hugo version and publishes `public/`. Check the deploy log and the live homepage, archive, CV link, and an older publication URL after the deploy.

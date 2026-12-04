@@ -2,8 +2,9 @@
 {{- $theme := .theme | default "review" -}}
 {{- $finished := in (slice "final" "review") $theme -}}
 {{- $title := $profile.Params.name -}}
-{{- if ne .view "home" }}{{ $title = printf "%s — %s" .page.Title $title }}{{ end -}}
+{{- if ne .view "home" }}{{ $title = printf "%s — %s" (.heading | default .page.Title) $title }}{{ end -}}
 {{- $canonical := .page.Permalink -}}
+{{- with .paginator }}{{ if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end }}{{ end -}}
 {{- if eq .view "not-found" -}}
   {{- $title = printf "Page not found — %s" $profile.Params.name -}}
   {{- $canonical = ("404.html" | absURL) -}}
@@ -16,7 +17,7 @@
   {{- $description = .page.Params.summary | default (printf "%s. %s." .page.Title (.page.Params.publication | markdownify | plainify | replaceRE "^In " "")) -}}
 {{- end -}}
 <!doctype html>
-<html lang="en" data-card-theme="{{ if $finished }}refined{{ else }}{{ $theme }}{{ end }}"{{ if $finished }} data-card-finish{{ end }}{{ if eq $theme "review" }} data-card-review{{ end }}{{ if eq .view "home" }} data-profile-home{{ end }}{{ if .page.Site.IsServer }} data-card-development{{ end }}>
+<html lang="en" data-card-theme="{{ if $finished }}refined{{ else }}{{ $theme }}{{ end }}"{{ if $finished }} data-card-finish{{ end }}{{ if eq $theme "review" }} data-card-review{{ end }}{{ if eq .view "home" }} data-profile-home{{ end }}{{ if hugo.IsServer }} data-card-development{{ end }}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,6 +25,9 @@
   <title>{{ $title }}</title>
   {{ partial "card/favicon.html" . }}
   <link rel="canonical" href="{{ $canonical }}">
+  {{ if eq .view "archive" }}{{ with .page.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}">
+  {{ end }}{{ end }}
   {{ if or .page.Params.paper_filter (eq .view "not-found") }}<meta name="robots" content="noindex,follow">{{ end }}
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $description }}">
@@ -47,7 +51,7 @@
     {{ with .page.Params.issue }}<meta name="citation_issue" content="{{ . }}">{{ end }}
     {{ with .page.Resources.GetMatch (printf "%s.pdf" .page.File.ContentBaseName) }}<meta name="citation_pdf_url" content="{{ .Permalink }}">{{ else }}{{ with .page.Params.url_pdf }}<meta name="citation_pdf_url" content="{{ . | absURL }}">{{ end }}{{ end }}
   {{ end }}
-  {{ if or .page.Site.IsServer (ne $theme "review") }}
+  {{ if or hugo.IsServer (ne $theme "review") }}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
@@ -57,11 +61,11 @@
   <link rel="stylesheet" href="{{ "card/review.css" | relURL }}?v=final-ivory">
   <script src="{{ "card/theme.js" | relURL }}"></script>
   {{ if eq .view "paper" }}<script defer src="{{ "card/citation.js" | relURL }}"></script>{{ end }}
-  {{ if .page.Site.IsServer }}
+  {{ if hugo.IsServer }}
     <script src="{{ (resources.Get "card/preview/preview-settings.js").RelPermalink }}"></script>
     <script defer src="{{ (resources.Get "card/preview/review-preview.js").RelPermalink }}"></script>
   {{ end }}
-  {{ if and .page.Site.IsServer (eq .theme "final") }}
+  {{ if and hugo.IsServer (eq .theme "final") }}
     <link rel="stylesheet" href="{{ (resources.Get "card/preview/study-preview.css").RelPermalink }}">
     <script src="{{ (resources.Get "card/preview/study-preview.js").RelPermalink }}"></script>
   {{ end }}

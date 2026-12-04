@@ -500,6 +500,19 @@ a:focus-visible, select:focus-visible, .appearance-switch:focus-visible {
   text-decoration-color: var(--accent);
 }
 
+.archive-links {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.archive-pagination {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block-start: 2rem;
+}
+
 .listing, .prose {
   padding-block: clamp(2.65rem, 5.7vw, 4.5rem);
 }

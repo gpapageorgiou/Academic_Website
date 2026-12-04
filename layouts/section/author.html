@@ -1,0 +1,5 @@
+{{ if eq .Path "/author/home" }}
+  {{ partial "card/document.html" (dict "page" . "view" "about" "nav" "about" "heading" .Params.name) }}
+{{ else }}
+  {{ partial "card/archive-document.html" . }}
+{{ end }}

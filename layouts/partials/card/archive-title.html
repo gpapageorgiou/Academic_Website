@@ -1,0 +1,8 @@
+{{- $title := .Params.name | default .Title -}}
+{{- if and (eq .Kind "term") (eq .Data.Plural "publication_types") -}}
+  {{- partial "pub_types.html" . -}}
+  {{- if findRE "^[0-6]$" .Data.Term -}}
+    {{- $title = index (.Scratch.Get "pub_types") (int .Data.Term) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}
