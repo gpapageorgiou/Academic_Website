@@ -1,6 +1,6 @@
 <main id="main" class="reading-frame prose about-page" tabindex="-1">
   {{ $profile := .page.Site.GetPage "/author/home" }}
-  <h1>{{ .page.Title }}</h1>
+  <h1>{{ .heading | default .page.Title }}</h1>
   <div class="about-biography">
     {{ with ($profile.Resources.ByType "image").GetMatch $profile.Params.portrait }}
       <div class="about-portrait">

@@ -1,0 +1,20 @@
+<main id="main" class="reading-frame prose" tabindex="-1">
+  <header class="page-heading"><h1>{{ .heading }}</h1></header>
+  {{ with .page.Content }}<div>{{ . }}</div>{{ end }}
+  {{ with .paginator.Pages }}
+    <ul class="plain-links archive-links">
+      {{ range . }}
+        <li><a href="{{ .RelPermalink }}" data-card-link>{{ partial "card/archive-title.html" . }}</a></li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p>No entries yet.</p>
+  {{ end }}
+  {{ if gt .paginator.TotalPages 1 }}
+    <nav class="archive-pagination" aria-label="Archive pages">
+      {{ with .paginator.Prev }}<a href="{{ .URL }}" rel="prev" data-card-link>Previous</a>{{ end }}
+      <span>Page {{ .paginator.PageNumber }} of {{ .paginator.TotalPages }}</span>
+      {{ with .paginator.Next }}<a href="{{ .URL }}" rel="next" data-card-link>Next</a>{{ end }}
+    </nav>
+  {{ end }}
+</main>

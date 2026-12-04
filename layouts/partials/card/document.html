@@ -2,8 +2,9 @@
 {{- $theme := .theme | default "review" -}}
 {{- $finished := in (slice "final" "review") $theme -}}
 {{- $title := $profile.Params.name -}}
-{{- if ne .view "home" }}{{ $title = printf "%s — %s" .page.Title $title }}{{ end -}}
+{{- if ne .view "home" }}{{ $title = printf "%s — %s" (.heading | default .page.Title) $title }}{{ end -}}
 {{- $canonical := .page.Permalink -}}
+{{- with .paginator }}{{ if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end }}{{ end -}}
 {{- if eq .view "not-found" -}}
   {{- $title = printf "Page not found — %s" $profile.Params.name -}}
   {{- $canonical = ("404.html" | absURL) -}}
@@ -24,6 +25,9 @@
   <title>{{ $title }}</title>
   {{ partial "card/favicon.html" . }}
   <link rel="canonical" href="{{ $canonical }}">
+  {{ if eq .view "archive" }}{{ with .page.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}">
+  {{ end }}{{ end }}
   {{ if or .page.Params.paper_filter (eq .view "not-found") }}<meta name="robots" content="noindex,follow">{{ end }}
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $description }}">

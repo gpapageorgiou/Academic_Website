@@ -1,0 +1,2 @@
+{{- $paginator := .Paginate .Pages -}}
+{{- partial "card/document.html" (dict "page" . "view" "archive" "paginator" $paginator "heading" (partial "card/archive-title.html" .)) -}}
